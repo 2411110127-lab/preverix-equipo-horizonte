@@ -1,0 +1,37 @@
+# Variables de entorno y credenciales — nunca se suben al repositorio
+.env
+.env.*
+*.env
+
+# Dependencias
+/vendor/
+node_modules/
+
+# Archivos de sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Archivos temporales de editores
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Logs
+*.log
+/logs/
+
+# Archivos de caché PHP
+*.cache
+
+# Archivos compilados o generados
+*.bak
+*.tmp
+
+# Claves y certificados
+*.pem
+*.key
+*.p12
+*.pfx
