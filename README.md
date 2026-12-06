@@ -45,11 +45,11 @@ R00 identifica un cargo o canal respaldado; R01 exige una RFQ oficial recibida, 
 
 | Entregable | Estado |
 |-----------|--------|
-| Repositorio público en GitHub | [2411110127-lab/preverix-equipo-horizonte](https://github.com/2411110127-lab/preverix-equipo-horizonte); la subida se verifica por coincidencia de commit local y remoto. |
+| Repositorio público en GitHub | [2411110127-lab/preverix-equipo-horizonte](https://github.com/2411110127-lab/preverix-equipo-horizonte); publicado; primera subida verificada por coincidencia de commit local y remoto. |
 | Cuatro archivos de steering | ✅ Completos |
 | `requirements.md` v1.1 (R-01 a R-17) | ✅ Aprobado |
-| `design.md` v1.3 (fixtures etiquetados, versionado, cardinalidades) | ✅ Contenido verificado — publicación pendiente |
-| `tasks.md` (32 tareas, todas pendientes) | ✅ Contenido verificado — publicación pendiente |
+| `design.md` v1.3 (fixtures etiquetados, versionado, cardinalidades) | ✅ Contenido revisado y publicado |
+| `tasks.md` (32 tareas, todas pendientes) | ✅ Contenido revisado y publicado |
 | `docs/D0.pdf` | Presente, corregido y revisado visualmente: cuatro páginas A4, 11 puntos. |
 | `docs/validacion.md` | ✅ Contenido verificado (bloques A–D, C-01 a C-08c, Prompt 1 íntegro confirmado por el estudiante) |
 | `docs/adr/ADR-001-integridad-de-afirmaciones.md` | ✅ Contenido verificado |

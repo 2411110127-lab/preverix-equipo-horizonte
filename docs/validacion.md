@@ -423,5 +423,5 @@ Al finalizar, comprueba enlaces locales, ejemplos JSON y estructura de archivos.
 - 17 requisitos, 32 tareas pendientes, dos ADR; sin ejecución de implementación.
 - Trazabilidad de ocho invariantes al diseño 1.3; los diagramas y contratos deben permanecer coherentes durante el Día 3.
 - Prompt 1 completo confirmado por el estudiante; participación Kiro y Codex declarada.
-- Repositorio remoto existente: https://github.com/2411110127-lab/preverix-equipo-horizonte (público). Subida y comprobación del commit: se confirmarán tras el push.
+- Repositorio remoto existente: https://github.com/2411110127-lab/preverix-equipo-horizonte (público). Primera subida verificada el 5 de diciembre de 2026: commit `5d8abd894e85e666d67774f4f154397a730d4d7e`, coincidente entre local y remoto.
 - Padlet pendiente de publicación por el estudiante. No se declara entrega en el aula ni nota obtenida.
