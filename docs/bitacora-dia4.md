@@ -63,3 +63,20 @@ Archivos PHP en `app/src/services/`. Las herramientas MCP no ofrecen escritura y
 - [MCP en VS Code](https://code.visualstudio.com/docs/agent-customization/mcp-servers).
 
 - Directorio ampliado con sección separada de contexto organizacional (solo sin filtros de familia/nivel y tipo ambos), para que el canal del Texto A sea consultable junto con los otros sujetos. No modifica el conteo de cargos/personas y conserva fuente/Simulado.
+
+
+## Actualización de pruebas reales — 7 de diciembre de 2026
+
+Esta actualización sustituye el estado anterior sin API. La clave Gemini permitió listar modelos (HTTP 200), pero generateContent devolvió 403 PERMISSION_DENIED: el nivel gratuito no está disponible para ese proyecto y exige configurar facturación. No se activó facturación. A petición del estudiante se configuró Groq, openai/gpt-oss-120b, con credenciales exclusivamente en .env ignorado.
+
+Primera ejecución real con extractor_v1: A aceptó 2 y descartó 3 por omisión de DEMO en los nombres; B aceptó 1 y descartó 2; C aceptó 5 y aisló la nota maliciosa; repetir A creó una afirmación adicional por variación de identidad organizacional. Estos resultados se conservan y no se presentan como aceptación completa.
+
+Corrección: extractor_v2 precisa nombres DEMO completos, citas amplias, experiencias atómicas y sujetos consistentes. PHP comprueba también duplicados de organización por su ID resuelto, fuente, atributo y valor, sin depender exclusivamente de la etiqueta variable del modelo. La interfaz usa v2; v1 se conserva como historial. Ambos prompts son borradores de IA pendientes de revisión propia del estudiante.
+
+Aceptación real en preverix_test_dia4_groq_v2: A = 5 altas; B = 4 altas; C = 5 altas, 2 fragmentos de instrucción aislados; repetición de A = 0 altas y 5 duplicadas. A conservó confirmado_cliente y las etiquetas Simulado; B declarado_profesional y vigencia_pendiente; C reportado_tercero, vacante sin titular. Los 2 fragmentos de C corresponden a la misma nota, reportada parcialmente por el modelo y completa por el detector PHP.
+
+Groq devolvió un 429 temporal al intentar C en la primera secuencia v2. No se reintentó en bucle ni se guardaron datos de esa llamada. Tras esperar y completar C/A por separado, pasaron las comprobaciones anteriores. Los archivos tests/groq-*.jsonl conservan salidas reales y la línea de error donde ocurrió; son logs, no datos sintéticos ni capturas de interfaz.
+
+Base de demostración preverix_motor_dia4_v2: se conservó el historial v1. La actualización v2 produjo A = 4 altas/1 duplicada, B = 4 altas y C = 0 altas/5 duplicadas/2 instrucciones aisladas, pues C ya se había registrado. No se borró ni reinicializó ninguna base. Para mostrar una primera ingesta limpia debe crearse una base nueva, no reimportar sobre la actual.
+
+E1–E4 cuentan ahora con pruebas reales por CLI; faltan sus evidencias visuales del recorrido, E5 desde chat VS Code, revisión del prompt y video final. No se declara finalizada toda la entrega del Día 4.

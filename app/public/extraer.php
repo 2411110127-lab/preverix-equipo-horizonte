@@ -14,8 +14,8 @@ try {
             header('Location: extraer.php?fuente='.$selected,true,303);exit;
         }
         $source=MotorStore::source($db,$selected);
-        $prompt=file_get_contents($root.'/prompts/extractor_v1.md');
-        try {$response=MotorApi::extract($source['texto'],$prompt);$response['prompt_version']='extractor_v1';$result=(new MotorStore($db,$source))->ingest($response['payload'],$response);}
+        $prompt=file_get_contents($root.'/prompts/extractor_v2.md');
+        try {$response=MotorApi::extract($source['texto'],$prompt);$response['prompt_version']='extractor_v2';$result=(new MotorStore($db,$source))->ingest($response['payload'],$response);}
         catch(InvalidArgumentException $e){MotorStore::failure($db,$selected,'VR-1',$e->getMessage());throw $e;}
     }
     $q=$db->prepare('SELECT f.id_fuente,f.codigo_demo,f.tipo_fuente FROM fuente f JOIN motor_fuente m ON m.id_fuente=f.id_fuente WHERE f.id_expediente=? ORDER BY f.id_fuente');$q->execute([$exp]);$sources=$q->fetchAll();

@@ -194,7 +194,7 @@ No reemplaces todo `.env` en esta instalación: contiene la cuenta MCP generada.
 
 Prueba primero con los textos simulados A/B/C. Registra cada fuente con su texto exacto, tipo del escenario y fecha del dato (B vacía); luego pulsa **Extraer, verificar y registrar**. Se consulta realmente la API, PHP decide y persiste aceptadas/descartes. No existe un botón que haga pasar fixtures por salidas reales.
 
-Si Gemini agota cuota, Groq puede configurarse con `AI_PROVIDER=groq`, clave y modelo que soporte el mismo JSON Schema; registra la contingencia y prueba de nuevo. No se ha ejecutado ningún proveedor ni se asegura compatibilidad de un modelo concreto sin probarlo. Nunca desactives TLS para resolver un error de certificado.
+Si Gemini agota cuota, Groq puede configurarse con `AI_PROVIDER=groq`, clave y modelo que soporte el mismo JSON Schema; registra la contingencia y prueba de nuevo. Se verificó Groq con openai/gpt-oss-120b y el prompt extractor_v2; Gemini rechazó generación con 403 por indisponibilidad del nivel gratuito en el proyecto. Nunca desactives TLS para resolver un error de certificado.
 
 ### Reproducir una instalación nueva
 
@@ -205,4 +205,4 @@ Si Gemini agota cuota, Groq puede configurarse con `AI_PROVIDER=groq`, clave y m
 
 ### Estado real de aceptación
 
-Las pruebas deterministas con respuestas sintéticas y las llamadas MCP por protocolo pasaron. No equivalen a E1–E4 con un modelo real. E5 tiene consulta por SDK e INSERT denegado 1142; falta mostrar ambas herramientas desde chat de VS Code. Faltan también revisión/redacción propia del prompt por el estudiante y video de máximo **cuatro minutos** con E1–E5. No se declara terminado el Día 4 ni realizada una publicación en Padlet.
+Las pruebas deterministas con respuestas sintéticas y las llamadas MCP por protocolo pasaron. Adicionalmente, E1–E4 se verificaron con llamadas reales a Groq en una base aislada: A 5 altas, B 4, C 5 y repetición de A 0 altas/5 duplicadas. Faltan las evidencias visuales. E5 tiene consulta por SDK e INSERT denegado 1142; falta mostrar ambas herramientas desde chat de VS Code. Faltan también revisión/redacción propia del prompt por el estudiante y video de máximo **cuatro minutos** con E1–E5. No se declara terminado el Día 4 ni realizada una publicación en Padlet.

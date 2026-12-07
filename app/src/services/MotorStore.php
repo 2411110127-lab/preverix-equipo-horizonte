@@ -80,6 +80,11 @@ final class MotorStore
             $accepted=[];$duplicates=[];$discarded=$verified['descartadas'];
             foreach($verified['aceptadas'] as $item) {
                 $c=$item['candidato'];$key=MotorVerifier::vr7($c,(int)$this->source['id_fuente']);$q=$db->prepare('SELECT id_afirmacion FROM motor_idempotencia WHERE clave=?');$q->execute([$key]);$old=$q->fetchColumn();
+                if($old===false && $c['sujeto_tipo']==='organizacion') {
+                    // La organización se resuelve al expediente, no a la etiqueta variable del modelo.
+                    $q=$db->prepare("SELECT id_afirmacion FROM afirmacion WHERE id_fuente=? AND tipo_sujeto='organizacion' AND id_sujeto=? AND atributo=? AND valor=? AND es_historico=0 LIMIT 1");
+                    $q->execute([$this->source['id_fuente'],$this->org,$c['atributo'],$c['valor']]);$old=$q->fetchColumn();
+                }
                 if($old!==false){$duplicates[]=['id_afirmacion'=>(int)$old,'regla'=>'VR-7','candidato'=>$c];continue;}
                 $db->exec('SAVEPOINT candidato');
                 try {
