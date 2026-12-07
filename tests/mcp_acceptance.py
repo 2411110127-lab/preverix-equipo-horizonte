@@ -42,6 +42,6 @@ async def main():
                 assert e.args[0]==1142,e.args[0]
                 print('OK: INSERT denegado por permisos MariaDB, error 1142.')
             else: raise AssertionError('La cuenta MCP pudo escribir; revisar permisos.')
-    print('Pendiente: llamada desde chat de VS Code y grabación E5.')
+    print('Prueba automática MCP completada. Las capturas del chat y la grabación se verifican por separado.')
 
 asyncio.run(main())

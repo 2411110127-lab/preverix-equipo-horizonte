@@ -56,3 +56,10 @@ Groq devolvió un 429 temporal al intentar C en la primera secuencia v2. No se r
 Base de demostración preverix_motor_dia4_v2: se conservó el historial v1. La actualización v2 produjo A = 4 altas/1 duplicada, B = 4 altas y C = 0 altas/5 duplicadas/2 instrucciones aisladas, pues C ya se había registrado. No se borró ni reinicializó ninguna base. Para mostrar una primera ingesta limpia debe crearse una base nueva, no reimportar sobre la actual.
 
 E1–E4 cuentan ahora con pruebas reales por CLI; faltan sus evidencias visuales del recorrido, E5 desde chat VS Code, revisión del prompt y video final. No se declara finalizada toda la entrega del Día 4.
+
+
+## Evidencia visual E5 — actualización del 7 de diciembre de 2026
+
+El estudiante aportó capturas de VS Code con las llamadas reales a buscar_cargos (solo_sin_titular=true) y ver_afirmaciones (DEMO-F-C-C-da21a410), sus entradas y salidas. También aportó la ejecución de tests/mcp_acceptance.py: cuenta propia SELECT, no root, e INSERT denegado con error 1142. Las capturas cubren estas comprobaciones de E5. La grabación final no ha sido aportada ni verificada todavía.
+
+Se corrigió el cierre del script: informa que terminó la prueba automática y que las evidencias visuales se verifican por separado, en lugar de afirmar de forma fija que falta la consulta desde el chat.
