@@ -1035,3 +1035,6 @@ h3 {
         gap: 0.25rem;
     }
 }
+
+/* Motor: textos fuente y JSON largos, sin desbordar en móvil. */
+pre { white-space: pre-wrap; overflow-wrap: anywhere; max-width:100%; }

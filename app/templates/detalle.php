@@ -127,6 +127,7 @@ function render_assertion_version(array $version): void
         <a class="nav-item" href="directorio.php">P2 · Directorio</a>
         <a class="nav-item is-active" href="detalle.php?tipo=<?= h((string) $recordType) ?>&amp;id=<?= h((string) $recordId) ?>" aria-current="page">P3 · Detalle</a>
         <a class="nav-item" href="afirmacion.php">P4 · Afirmaciones</a>
+        <a class="nav-item" href="extraer.php">D4 · Motor IA</a>
     </nav>
 </header>
 

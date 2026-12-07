@@ -58,6 +58,7 @@ $fieldValue = static function (string $key) use ($formValues): string {
         <a class="nav-item" href="directorio.php">P2 · Directorio</a>
         <a class="nav-item" href="directorio.php">P3 · Detalle</a>
         <a class="nav-item is-active" href="afirmacion.php" aria-current="page">P4 · Afirmaciones</a>
+        <a class="nav-item" href="extraer.php">D4 · Motor IA</a>
     </nav>
 </header>
 

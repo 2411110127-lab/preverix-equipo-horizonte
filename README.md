@@ -174,3 +174,35 @@ Repositorio: https://github.com/2411110127-lab/preverix-equipo-horizonte
 Está implementada la infraestructura local necesaria y P1–P4. Las pruebas ejecutadas se registran en `docs/bitacora-dia3.md`. Las explicaciones personales del bloque B y las evidencias frente a cámara V1/V4/V2/V3/V5 siguen pendientes; no se declaran grabadas ni se marca terminado el Día 3.
 
 Publicación en Padlet pendiente del estudiante. Título sugerido: **D3 · Equipo Horizonte · Base de evidencias PREVERIX**. Descripción: **ELOY FRANCESCO MATOS GUANDO — integrante único, responsable de todos los archivos.** La hora límite aplicable es la comunicada por la docente; no se alteran fechas de commits.
+
+
+## Día 4 — Motor preparado, pruebas reales pendientes
+
+Se publicó primero el núcleo Día 3 en el commit `1fb65fd`. El avance Día 4 incorpora [prompt v1](prompts/extractor_v1.md), [pantalla de extracción](app/public/extraer.php), [verificador](app/src/services/MotorVerifier.php), [API](app/src/services/MotorApi.php), [persistencia](app/src/services/MotorStore.php), [migración](database/migrations/004_motor.sql), [MCP](mcp/README.md), [pruebas](docs/pruebas-dia4.md) y [bitácora](docs/bitacora-dia4.md).
+
+### Abrir esta instalación
+
+Mantén MariaDB de XAMPP activo. Ejecuta `iniciar-dia4.cmd` desde esta carpeta. El motor está en **http://127.0.0.1:8004/extraer.php**; las cuatro pantallas previas funcionan también en ese puerto. La base Día 4 es `preverix_motor_dia4_v2`; las bases de video/aceptación Día 3 permanecen intactas.
+
+No reimportes schema/seed sobre bases existentes. La primera base `preverix_motor_dia4` quedó parcial por una interrupción del servidor; se conserva y no es la base de la aplicación.
+
+### Configurar API (pendiente)
+
+El usuario informó que no dispone de clave. `.env` ya existe en esta instalación, ignorado por Git, con campos API vacíos. Ábrelo localmente y completa `GEMINI_API_KEY` sin enviarla al chat. Obtén la clave en [Google AI Studio](https://aistudio.google.com/app/apikey) y selecciona un modelo disponible en tu cuenta mediante `GEMINI_MODEL`. El valor inicial es configurable; su disponibilidad no se pudo comprobar sin clave.
+
+No reemplaces todo `.env` en esta instalación: contiene la cuenta MCP generada. Para otra instalación copia [.env.example](.env.example), configura sus valores y crea una cuenta SELECT propia conforme al README de MCP. Jamás subas `.env` ni config.php.
+
+Prueba primero con los textos simulados A/B/C. Registra cada fuente con su texto exacto, tipo del escenario y fecha del dato (B vacía); luego pulsa **Extraer, verificar y registrar**. Se consulta realmente la API, PHP decide y persiste aceptadas/descartes. No existe un botón que haga pasar fixtures por salidas reales.
+
+Si Gemini agota cuota, Groq puede configurarse con `AI_PROVIDER=groq`, clave y modelo que soporte el mismo JSON Schema; registra la contingencia y prueba de nuevo. No se ha ejecutado ningún proveedor ni se asegura compatibilidad de un modelo concreto sin probarlo. Nunca desactives TLS para resolver un error de certificado.
+
+### Reproducir una instalación nueva
+
+1. Configura `app/config.php` local desde su ejemplo con acceso a una base existente del Día 3 para poder crear una nueva base. No publiques credenciales.
+2. Ejecuta `C:\xampp\php\php.exe tests/setup_dia4.php` solo si `preverix_motor_dia4_v2` NO existe. El script crea la base, importa schema, seed y migración; crea una cuenta nueva de SELECT. Si una base o usuario ya existe, aborta; no borra ni cambia claves.
+3. Configura API en `.env` y abre el servidor local. Para una instalación con otro nombre de base, usa el argumento permitido del script y adapta el lanzador/configuración local.
+4. Instala MCP y configura VS Code siguiendo [mcp/README.md](mcp/README.md).
+
+### Estado real de aceptación
+
+Las pruebas deterministas con respuestas sintéticas y las llamadas MCP por protocolo pasaron. No equivalen a E1–E4 con un modelo real. E5 tiene consulta por SDK e INSERT denegado 1142; falta mostrar ambas herramientas desde chat de VS Code. Faltan también revisión/redacción propia del prompt por el estudiante y video de máximo **cuatro minutos** con E1–E5. No se declara terminado el Día 4 ni realizada una publicación en Padlet.

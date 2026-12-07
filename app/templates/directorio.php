@@ -31,6 +31,7 @@ $levelLabels = [
         <a class="nav-item is-active" href="directorio.php" aria-current="page">P2 · Directorio</a>
         <a class="nav-item" href="directorio.php">P3 · Detalle</a>
         <a class="nav-item" href="afirmacion.php">P4 · Afirmaciones</a>
+        <a class="nav-item" href="extraer.php">D4 · Motor IA</a>
     </nav>
 </header>
 
@@ -234,6 +235,11 @@ $levelLabels = [
                 </section>
             <?php endif; ?>
         <?php endif; ?>
+    <?php endif; ?>
+    <?php if ($pageError === '' && $filters['tipo']==='ambos' && $filters['familia']==='' && $filters['nivel']==='' && !empty($results['organizacion_afirmaciones'])): ?>
+    <section class="panel"><h2>Datos del expediente con evidencia</h2><p>Contexto de la organización; no se incluye en el conteo de cargos y personas. Los canales de fuentes DEMO siguen siendo simulados.</p>
+    <?php $subjectAssertions=$results['organizacion_afirmaciones']; $subjectIsDemo=false; require __DIR__.'/partials/afirmaciones.php'; ?>
+    </section>
     <?php endif; ?>
 </main>
 

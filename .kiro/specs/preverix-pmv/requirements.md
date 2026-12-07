@@ -406,3 +406,38 @@ Como responsable comercial, quiero consultar el detalle de cargos o personas con
 Evidencia: Confirmado por el cliente; Declarado por el profesional; Corroborado por fuentes independientes; Reportado por tercero; Sugerido por PREVERIX; Pendiente o en conflicto; Validado por el usuario.
 
 Vigencia: Vigente con evidencia; Vigencia pendiente; Histórico. Los códigos y etiquetas corresponden a los catálogos cerrados del steering. `es_historico` identifica una versión reemplazada, no determina la actualidad del hecho.
+
+## Enmienda D4-1 de R-03, R-04, R-07 y R-14
+
+Prevalece el contrato exacto del Documento 4 y `MotorVerifier::schema`. El extractor no devuelve ni decide estados. Para las fuentes de prueba A–C, el tipo representado decide el estado por código; siempre se conserva Simulado, por lo que «Confirmado por el cliente» de A no se usa para hitos reales ni invalida la regla para fuentes reales. Los nombres DEMO explícitos de A/B son válidos junto al patrón previo Persona Simulada NN. La vista previa es el resultado del verificador y persistencia controlada de la ingesta, no aprobación de estados sugeridos por modelo.
+
+## R-18 — Verificación determinista de candidatos
+
+**Componentes:** Extractor IA y base de evidencias.
+**Historia:** Como usuario, quiero que código verificable decida las altas y descartes, para no delegar la calidad al modelo.
+
+1. Cuando la respuesta incumpla el esquema exacto, el sistema debe rechazarla completa y reintentar una vez; una segunda inválida debe cancelar sin altas.
+2. Cuando una cita no aparezca normalizando espacios, el sistema debe descartar el candidato por VR-2.
+3. Cuando el candidato sea inferencia o título no literal, el sistema debe asignar exclusivamente Sugerido por PREVERIX.
+4. Cuando el texto contenga experiencia pasada o una vacante, el sistema debe impedir crear empleo actual desde experiencia y vínculos desde vacantes.
+5. Cuando una cita proceda de instrucciones reportadas, el sistema debe descartarla con VR-6 y registrar el motivo.
+6. Cuando se repita sujeto/atributo/valor/fuente, el sistema debe producir cero altas adicionales, incluso ante dos peticiones concurrentes.
+
+## R-19 — Fuentes de prueba, procedencia y descartes
+
+**Componentes:** Base de evidencias y extractor.
+**Historia:** Como usuario, quiero distinguir las simulaciones y conservar los rechazos para auditar lo que ocurrió.
+
+1. Cuando se registre A/B/C, el sistema debe conservar texto, tipo, fecha del dato y fecha real de consulta; B permanece con vigencia pendiente.
+2. Cuando se procesen candidatos de fuente DEMO, el sistema debe propagar la procedencia simulada y mostrar listas de aceptadas y descartadas con estado o regla/motivo.
+3. Cuando una afirmación sea rechazada, el sistema debe conservarla en motor_descarte ligada a su ejecución, sin insertarla como hecho en afirmacion.
+4. Cuando falte clave API, el sistema debe advertirlo sin inventar una respuesta ni ejecutar fixtures por la interfaz de extracción real.
+
+## R-20 — MCP de solo lectura
+
+**Componentes:** Acceso a evidencias para agentes posteriores.
+**Historia:** Como usuario, quiero consultar datos por MCP sin que el agente pueda escribir.
+
+1. Cuando se invoque buscar_cargos con familia/nivel/solo_sin_titular, el sistema debe devolver títulos original y traducido, estado y simulación, con límite declarado.
+2. Cuando se invoque ver_afirmaciones con código, el sistema debe devolver atributos, estado, vigencia, fuente y ambas fechas.
+3. Cuando se intente INSERT con la cuenta MCP, la base debe rechazarlo por permisos; la cuenta debe ser distinta de root y disponer solo de SELECT.

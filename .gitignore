@@ -36,3 +36,9 @@ desktop.ini
 *.key
 *.p12
 *.pfx
+
+# Entorno Día 4
+!.env.example
+/mcp/.venv/
+/mcp/*.local.json
+__pycache__/

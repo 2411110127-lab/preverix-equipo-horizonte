@@ -108,6 +108,7 @@ final class DirectoryService
         return [
             'cargos' => $cargos,
             'personas' => $personas,
+            'organizacion_afirmaciones' => $claimsBySubject['organizacion:' . $organizationId] ?? [],
             'family_options' => self::FAMILIES,
             'level_options' => self::LEVELS,
             'evidence_options' => $catalogs['evidence'],
@@ -278,7 +279,7 @@ final class DirectoryService
         $where = [
             'a.id_expediente = :expediente_id',
             'a.es_historico = 0',
-            "a.tipo_sujeto IN ('cargo', 'persona', 'vinculo')",
+            "a.tipo_sujeto IN ('cargo', 'persona', 'vinculo', 'organizacion')",
         ];
         $parameters = ['expediente_id' => $expedienteId];
 

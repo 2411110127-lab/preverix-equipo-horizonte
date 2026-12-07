@@ -291,7 +291,7 @@ Asignar estado `historico` no marca la fila actual como `es_historico = 1` direc
 
 ## 5.4 Contratos de los tres componentes de IA
 
-### 5.4.1 Extractor
+### 5.4.1 Extractor — contrato del Día 2, sustituido por D4-1
 
 **Reglas:** INV-1, INV-7. No produce afirmaciones ausentes en el texto. `texto_fuente` va como valor de campo en rol `user`, nunca en el prompt de sistema.
 
@@ -826,3 +826,27 @@ El registro/gestión de fuentes, extractor IA, conflictos y revisión, auditor, 
 - Los candidatos del extractor son propuestas no persistidas hasta revisión. Un fixture sintético no es una fuente oficial del cliente. Los ejemplos solo prueban formato y reglas; nunca acreditan hallazgos.
 - La confianza `sin_evidencia` del plan es un indicador del paso, no un octavo estado del catálogo de afirmaciones. Un canal desconocido permanece NULL hasta documentarse, sin inventarlo.
 - La fase 2 del auditor recibe las nueve celdas; la validación acepta tareas tanto para vacías como para conflictos reales. Los estados pendientes, vigencia pendiente, históricos y DEMO no acreditan cobertura, conforme a R-12.
+
+## 5.10 D4-1 — Motor de IA (2026-12-07)
+
+El Documento 4 sustituye el contrato inicial del extractor. Esquema ejecutable exacto en `MotorVerifier::schema`: raíz `afirmaciones` e `instrucciones_detectadas`; cada candidato contiene únicamente sujeto_tipo, sujeto, atributo, valor, texto_literal, idioma, traduccion_es, es_inferencia, es_vacante. No contiene estados de evidencia o vigencia asignados por modelo. PHP decide con VR-1–VR-8.
+
+### Cambios del esquema
+
+Aplicar `database/migrations/004_motor.sql` una vez a una copia nueva del esquema Día 3. Fuentes admiten `declaracion_profesional` y `tercero`; oficialidad del escenario y simulación son atributos independientes. Se retira el CHECK que impedía un fixture oficial simulado: sigue siendo Simulado y no acredita información real. Persona conserva código DEMO-NNN y admite nombres «Persona Simulada NN» o nombres explícitos «DEMO ...», exigidos por A/B. No se cambia el texto de prueba.
+
+Se añaden `motor_fuente` (texto y hash inmutables), `motor_ejecucion`, `motor_descarte`, `motor_idempotencia` (SHA-256 único de sujeto/atributo/valor/fuente) y `motor_entidad` (identidad por fuente). Las bases Día 3 permanecen intactas. La base nueva tiene 17 tablas y conserva el historial BINARY(16).
+
+### Ejecución
+
+`extraer.php` registra fuentes simuladas y llama a `MotorApi`. La API Gemini se invoca desde PHP; n8n y el estratega no se implementan en el Día 4. `MotorVerifier` no llama a modelos. `MotorStore` serializa ingestas por base mediante GET_LOCK, usa transacción, savepoints y unicidad para VR-7. Repetir el mismo texto/fuente produce cero altas. Un cambio de texto requiere fuente nueva, no altera retrospectivamente la evidencia.
+
+Experiencia permanece como afirmación de persona, sin crear cargo; una vacante solo crea cargo y atributos, nunca vínculo. Un vínculo se materializa si la cita respalda simultáneamente persona y cargo. Los títulos conservan idioma y traducción. Familia y nivel asignados para filtros por reglas léxicas son clasificaciones operativas, no hechos acreditados ni autoridad de compra; deben revisarse si el texto es ambiguo. Fuente DEMO propaga su código a cargos/vínculos y la fuente de cada afirmación. El canal simulado de organización se conserva con fuente DEMO y advertencia, no como canal real acreditado.
+
+### MCP
+
+`mcp/servidor.py` expone exactamente `buscar_cargos` y `ver_afirmaciones`, según Documento 4. Cuenta propia SELECT, sin root. El contrato MCP anterior de cinco herramientas se pospone al Día 5 y requerirá reconciliación antes del estratega. Se probó stdio con el SDK; uso desde chat VS Code pendiente.
+
+### Límites
+
+Clave API todavía ausente. E1–E4 con modelo real no se han ejecutado. Las respuestas sintéticas de tests prueban el verificador, no calidad del modelo. Un reintento únicamente ante salida fuera de esquema, máximo dos respuestas; errores HTTP/cuota no generan bucles. La política anterior de reintento técnico no se acumula. El prompt v1 es borrador IA pendiente de revisión/redacción del estudiante.

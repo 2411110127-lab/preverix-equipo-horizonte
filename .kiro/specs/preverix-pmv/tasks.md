@@ -353,3 +353,12 @@ T-001 → T-002 → T-003 → T-004 → T-005
 Para T-004/T-011/T-012 e INV-6, `id_afirmacion` sigue siendo AUTO_INCREMENT y `id_afirmacion_raiz BINARY(16)` la genera el servidor con `random_bytes(16)` al insertar v1. Versiones posteriores reutilizan la raíz leída bajo bloqueo; el parámetro recibido del cliente identifica una versión concreta, no una raíz arbitraria. La FK a la v1 y las referencias a versiones concretas usan `id_afirmacion`. Mantener `UNIQUE(raíz, versión)`, índice único de raíz actual, validación de sujeto/atributo, `FOR UPDATE`, `version_esperada`, parámetros preparados binarios y ROLLBACK explícito. Mostrar/transportar la raíz como 32 dígitos hexadecimales validados. Si `random_bytes` falla, abortar el alta sin INSERT. No marcar T-004/T-011/T-012 como hechas por redactar o generar el esquema; la importación definitiva requiere autorización.
 
 La identidad del sujeto debe validarse por tipo e ID contra entidad existente en trigger, no por nombre ni solo por PHP. Una afirmación sobre persona simulada requiere fuente simulada. Las ocho personas futuras de `seed.sql` serán simuladas. La instalación local es MariaDB 10.4.32 y PHP 8.0.30; usar sintaxis compatible, sin llamar MySQL 8 al servidor ni usar sintaxis exclusiva de PHP 8.1. Estas precisiones no marcan ninguna tarea como realizada.
+
+## Enmienda D4-1 y estado del Día 4
+
+- T-015 cambia para esta entrega: dos herramientas obligatorias `buscar_cargos`/`ver_afirmaciones` en `mcp/servidor.py`. Implementado y probado por protocolo stdio; aceptación desde chat de VS Code pendiente. Las cinco herramientas previstas inicialmente se reconsiderarán el Día 5.
+- T-013/T-020: motor/pantalla implementados con MotorApi, MotorVerifier y MotorStore. Pruebas locales con fixtures correctas; pruebas reales de Gemini pendientes por ausencia de clave. No se marcan completadas integralmente.
+- T-019: registro de fuentes A–C y texto inmutable implementado en pantalla Motor IA; no equivale a gestión general completa de todas las fuentes.
+- T-029: inyección del Texto C rechazada en prueba determinista; E3 con salida de modelo real y video pendientes.
+- T-025: n8n no requerido para la llamada directa del Día 4, queda pospuesto a orquestación del Día 5.
+- Auditor, estratega, reporte y grabaciones no ejecutados por este avance.
