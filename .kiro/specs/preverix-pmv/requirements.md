@@ -1,8 +1,9 @@
 # requirements.md — Requisitos del PMV PREVERIX
 
-**Versión:** 1.1 · Día 2 · 4 de diciembre de 2026  
+**Versión:** 1.7 · Enmiendas D3-1 a D3-13 · 7 de diciembre de 2026  
 **Producto:** PREVERIX — PMV para Equipo Horizonte  
-**Stack:** PHP + MySQL (XAMPP) · API Gemini · Servidor MCP Python · n8n · HTML/CSS/JS sin frameworks  
+**Stack del curso:** PHP + MySQL (XAMPP) · API Gemini · Servidor MCP Python · n8n · HTML/CSS/JS sin frameworks  
+**Instalación local comprobada:** XAMPP 8.0.30, PHP 8.0.30 y MariaDB 10.4.32 (MariaDB no se denomina MySQL 8). El código PHP debe seguir siendo compatible con PHP 8.0.30.
 **Fuera de alcance:** búsqueda masiva, redes sociales, correos automáticos, envío de mensajes, multicliente, pagos.
 
 ---
@@ -12,8 +13,8 @@
 | Componente | Requisitos |
 |-----------|-----------|
 | 1. Ficha del expediente | R-09, R-13 |
-| 2. Base de evidencias | R-01, R-02, R-06, R-10 |
-| 3. Directorio y mapa | R-02, R-05, R-11, R-12 |
+| 2. Base de evidencias | R-01, R-02, R-06, R-10, R-18 |
+| 3. Directorio y mapa | R-02, R-05, R-11, R-12, R-18 |
 | 4. Extractor IA | R-03, R-04, R-14 |
 | 5. Auditor | R-08, R-15 |
 | 6. Agente estratega + reporte | R-07, R-16, R-17 |
@@ -39,6 +40,8 @@ Como responsable comercial, quiero que el sistema rechace cualquier afirmación 
 4. Cuando se complete una operación de guardado con al menos una afirmación rechazada, el sistema debe mostrar el resultado parcial indicando cuántas se aceptaron y cuántas se rechazaron, sin presentar el resultado como completo.
 
 5. Cuando se intente insertar una afirmación con fuente nula o inexistente directamente en la base, el sistema debe rechazarla mediante NOT NULL y FK; ninguna fila inválida debe persistir.
+6. Cuando se intente insertar o cambiar una afirmación con `tipo_sujeto` e `id_sujeto` que no identifican una entidad existente del tipo indicado, la base debe rechazar la operación mediante triggers; la etiqueta `sujeto` no sustituye la referencia.
+7. Cuando una afirmación tenga como sujeto a una persona simulada, la base debe exigir una fuente simulada. La regla se comprueba al insertar y se protege frente a cambios posteriores de la fuente, sujeto o condición de simulación.
 
 ---
 
@@ -147,14 +150,14 @@ Como responsable comercial, quiero que el sistema guarde siempre la fecha en que
 
 ---
 
-## R-07 — Personas simuladas con identificador DEMO y sin campos personales
+## R-07 — Registros simulados identificados con DEMO y personas sin campos personales
 
 **Componentes:** Base de evidencias, Agente estratega  
 **Invariante cubierto:** INV-8  
 **Origen:** E7 del D0
 
 **Historia de usuario:**  
-Como responsable comercial, quiero que el sistema solo admita personas no publicadas oficialmente como simuladas con identificador DEMO-, para mantener separado lo verificado de lo hipotético y evitar que datos ficticios contaminen el directorio real.
+Como responsable comercial, quiero que personas, cargos, fuentes y vínculos simulados estén identificados con DEMO y se distingan de los reales, para mantener separado lo verificado de lo hipotético y evitar que datos ficticios contaminen el directorio real.
 
 **Criterios de aceptación (EARS):**
 
@@ -167,6 +170,11 @@ Como responsable comercial, quiero que el sistema solo admita personas no public
 
 7. Cuando se intente guardar una persona simulada con identificador NULL o nombre «Juan Pérez», el sistema debe rechazarla; «Persona Simulada 01» con DEMO-001 único debe aceptarse como simulada.
 8. Cuando una fuente oficial respalde una persona real y ese atributo concreto haya sido revisado, el sistema debe permitir guardarla sin identificador DEMO, conservando el respaldo.
+9. Cuando un cargo sea simulado, la base debe exigir `es_simulada = 1` y `codigo_demo IS NOT NULL` con prefijo `DEMO-`; si no es simulado, `codigo_demo` debe ser NULL. El directorio debe mostrar «Simulado».
+10. Cuando una fuente sea simulada, la base debe exigir `es_simulada = 1` y `codigo_demo IS NOT NULL` con prefijo `DEMO-`; una fuente oficial del cliente no puede marcarse simulada. La fecha de consulta continúa siendo obligatoria.
+11. Cuando un vínculo sea simulado, la base debe exigir `es_simulada = 1` y `codigo_demo IS NOT NULL` con prefijo `DEMO-`. Si involucra persona o cargo simulados, no puede declararse real.
+12. Cuando se preparen datos semilla, las ocho personas deben ser simuladas y cumplir formato `Persona Simulada NN` / `DEMO-NNN`.
+13. Cuando se modifique la condición de simulación de una persona o fuente con afirmaciones referidas, la base debe rechazar el cambio. Las referencias polimórficas existentes deben impedir también borrar la entidad referida.
 
 ---
 
@@ -197,16 +205,18 @@ Como responsable comercial, quiero que el auditor compare las nueve celdas de mi
 **Origen:** Nuevo — cobertura mínima del componente
 
 **Historia de usuario:**  
-Como responsable comercial, quiero que el sistema mantenga una ficha del expediente editable con los datos del cliente, la oferta, la ruta activa y el hito en curso, para tener un punto central de referencia durante toda la investigación.
+Como responsable comercial, quiero que el sistema mantenga una ficha del expediente editable con cliente, país, oferta, objetivo, ruta activa y hito en curso, para tener un punto central de referencia durante toda la investigación.
 
 **Criterios de aceptación (EARS):**
 
-1. Cuando se abra la ficha del expediente, el sistema debe mostrar los campos: cliente (Minera Las Bambas), oferta (rejillas, plataformas y tuberías FRP/PRFV), sector (minería), ruta activa (R00 o R01), hito en curso y las tres decisiones de la sección B del D0, sin permitir eliminarlas: profundidad estándar, modo desde cero y reporte PDF.
+1. Cuando se cree o edite la ficha, el sistema debe exigir cliente, país, oferta y objetivo; debe mostrar además sector, ruta activa (R00 o R01), hito en curso y las tres decisiones de la sección B del D0, sin permitir eliminarlas: profundidad estándar, modo desde cero y reporte PDF.
 2. Cuando el usuario edite la descripción de la oferta o las notas del expediente, el sistema debe guardar los cambios y mostrar la fecha de última modificación.
 3. Cuando el hito R00 esté pendiente, el sistema debe mostrarlo como activo en la ficha; cuando el usuario confirme un cargo o canal pertinente con fuente oficial, el sistema debe permitir marcar R00 como cumplido solo tras confirmación explícita del usuario.
 4. Cuando el hito R01 esté pendiente, el sistema debe mantenerlo como pendiente aunque exista una RFQ con origen DEMO; solo el usuario puede marcarlo como cumplido aportando soporte oficial real.
 
 5. Cuando se guarde la ficha, el sistema debe conservar profundidad, modo y formato en campos separados; sector y oferta no deben sustituir esas decisiones.
+6. **D3-10:** cuando `organizacion.nombre_comercial` sea NULL, la ficha debe mostrar `razon_social` como nombre principal y «nombre comercial no documentado», sin guardar ese aviso como dato.
+7. Cuando se consulten `alias_es` o `alias_en`, el sistema debe tratarlos como normalizaciones internas de búsqueda y no presentarlos como nombre oficial o traducción acreditada.
 
 ---
 
@@ -221,13 +231,14 @@ Como responsable comercial, quiero que toda corrección a una afirmación genere
 
 **Criterios de aceptación (EARS):**
 
-1. Cuando el usuario corrija el valor de una afirmación, el sistema debe crear una nueva fila con `version = N+1` y `es_historico = 0`, y actualizar la fila anterior a `es_historico = 1`, sin modificar el valor original de esa fila.
+1. Cuando el usuario corrija una afirmación, el sistema debe crear una nueva fila con `version = N+1` y `es_historico = 0`, y cambiar únicamente la fila anterior a `es_historico = 1`, sin modificar su contenido.
 2. Cuando se consulte el historial de una afirmación, el sistema debe mostrar todas las versiones ordenadas por número de versión, indicando cuál es la versión actual (`es_historico = 0`), sin confundirla con vigencia factual y cuáles son históricas (`es_historico = 1`).
 3. Cuando se muestre el directorio en vista normal, el sistema debe mostrar únicamente las afirmaciones con `es_historico = 0`; las históricas solo se muestran en la vista de historial.
 4. Cuando el usuario asigne el estado de vigencia `historico` a una afirmación, el sistema debe registrar ese cambio como una nueva versión (INV-6) y no como una modificación directa del estado de la versión actual.
 
-5. Cuando se creen dos correcciones concurrentes desde una misma versión, el sistema debe permitir una y rechazar la otra como conflicto, sin dejar dos versiones actuales; la creación y reemplazo se ejecutan en una transacción.
-6. Cuando una versión pase a `es_historico=1`, el sistema debe conservar valor, fuente, fechas y vigencia de esa versión; el indicador no cambia automáticamente la vigencia factual a `historico`.
+5. Cuando se creen dos correcciones concurrentes desde una misma versión, el sistema debe permitir una y rechazar la otra como conflicto, sin dejar dos versiones actuales; la creación y reemplazo se ejecutan en una transacción con `FOR UPDATE` y comparación de `version_esperada`.
+6. Cuando una versión pase a `es_historico=1`, el sistema debe conservar valor, atributo, sujeto, fuente, fechas, cita y estados; el indicador no cambia automáticamente la vigencia factual a `historico`.
+7. Cuando se inserte la versión 1, el servidor debe generar una raíz `BINARY(16)` con PHP `random_bytes(16)` y guardarla mediante parámetro preparado en el mismo INSERT; si la generación falla, cancela el alta sin insertar. Las versiones posteriores reutilizan la raíz leída por el servidor de la fila existente bajo bloqueo; el cliente no envía una raíz arbitraria. La FK de referencia identifica la fila v1 mediante `id_afirmacion`. La base valida raíz, sujeto, atributo y numeración consecutiva, y prohíbe mutar raíz o contenido mediante trigger.
 
 ---
 
@@ -245,6 +256,11 @@ Como responsable comercial, quiero filtrar el directorio por familia funcional, 
 2. Cuando el usuario seleccione un nivel jerárquico (gerencia, jefatura/superintendencia, o profesional), el sistema debe filtrar los cargos a ese nivel.
 3. Cuando el usuario filtre por estado de evidencia, el sistema debe mostrar únicamente las afirmaciones con ese estado, distinguiendo visualmente `sugerido_preverix` del resto.
 4. Cuando el directorio muestre un cargo sin titular conocido, el sistema debe indicarlo explícitamente («titular: no documentado») en lugar de dejar el campo en blanco sin indicación.
+5. Cuando se abra el directorio, el usuario debe poder elegir cargos, personas o ambos; cada opción se combina con los filtros de familia, nivel, evidencia y vigencia, y «Todos» restablece cada dimensión.
+6. Cuando se filtre una persona por familia o nivel, el sistema debe aplicar esos filtros únicamente a cargos enlazados mediante vínculo. Sin filtro de familia/nivel, una persona con vínculo cuyo `id_cargo` sea NULL debe permanecer visible y mostrar «Cargo no documentado»; no se le asignarán familia o nivel inferidos.
+7. Cuando se apliquen simultáneamente estado de evidencia y vigencia, ambos deben pertenecer a la misma afirmación actual del sujeto listado. Cada etiqueta de estado/vigencia debe mostrarse junto al atributo y valor concretos que clasifica.
+8. Cuando se muestre la vista normal del directorio, solo deben aparecer afirmaciones con `es_historico=0`. El estado de vigencia `historico` describe el dato y no una versión reemplazada; ambas condiciones se muestran de forma independiente.
+9. Cuando una persona, cargo, vínculo o su fuente sea DEMO, el directorio debe conservar la etiqueta «Simulado», aunque su fixture use el estado `confirmado_cliente`; ese estado no presenta un fixture como hecho real.
 
 ---
 
@@ -360,6 +376,30 @@ Como responsable comercial, quiero que el sistema genere un reporte PDF del plan
 4. Cuando el reporte se genere, el sistema no debe incluir correos ni teléfonos personales de ninguna persona, en ninguna sección del documento.
 
 5. Cuando se exporte texto como «cotización, Cañete, PRFV», el sistema debe generar con PHP/TCPDF un PDF legible con fuente Unicode, conservando las etiquetas DEMO y la advertencia de resultado parcial.
+
+---
+
+## R-18 — Detalle con evidencia y registro/corrección para el Día 3
+
+**Componentes:** Directorio y detalle, Base de evidencias  
+**Invariantes cubiertos:** INV-1, INV-2, INV-3, INV-4, INV-5, INV-6, INV-8  
+**Origen:** Documento 3, pantallas P2–P4
+
+**Historia de usuario:**  
+Como responsable comercial, quiero consultar el detalle de cargos o personas con sus evidencias y registrar o corregir afirmaciones, para distinguir datos respaldados, simulados e históricos.
+
+**Criterios de aceptación (EARS):**
+
+1. Cuando se abra el directorio, el sistema debe permitir filtrar por familia, nivel, estado de evidencia y vigencia; debe mostrar cargos sin titular, personas sin cargo y la etiqueta «Simulado» cuando corresponda.
+2. Cuando se abra el detalle de un cargo, se deben mostrar por separado el título original, idioma y traducción; organización, sede, persona y vínculo muestran los datos de su tipo, además de sus afirmaciones y relaciones disponibles.
+3. Cuando se abra el detalle de cualquier sujeto permitido (`organizacion`, `sede`, `cargo`, `persona`, `vinculo`), el sistema debe mostrar las versiones actuales e históricas ordenadas por versión, distinguiendo `es_historico` del estado de vigencia.
+4. Cuando se registre una afirmación, el formulario y la base deben exigir una fuente existente; los sujetos simulados no se atribuyen a fuentes reales y las fuentes simuladas no respaldan sujetos reales.
+5. Cuando se corrija una afirmación, la aplicación debe insertar una versión nueva sin cambiar los valores almacenados en la anterior; solo se permite marcarla histórica.
+6. Cuando se presenten las cuatro pantallas Día 3, deben ser ficha, directorio, detalle con evidencia y registrar/corregir afirmación. Extractor, auditor, estratega e integraciones permanecen para días posteriores.
+7. Cuando se solicite el detalle con tipo o ID inválido, el sistema debe responder HTTP 400; para un registro inexistente o ajeno al expediente, debe responder HTTP 404 sin exponer errores internos.
+8. Cuando `fecha_dato` sea NULL, el detalle debe mostrar «Desconocida» y conservar `fecha_consulta` en un campo separado; la atestación del usuario debe presentarse separada de la cita literal y el respaldo de la fuente.
+9. Cuando se despliegue una versión, el detalle debe distinguir «Versión actual» de «Versión reemplazada» separadamente de la vigencia factual. Solo URL válidas con esquema HTTP o HTTPS de fuentes no simuladas pueden ser enlaces; las referencias simuladas o inválidas se presentan como texto.
+10. Cuando P4 registre o corrija una afirmación sobre un sujeto permitido, tras guardar debe redirigir al detalle de ese sujeto sin requerir una raíz proporcionada por el navegador.
 
 ## Cobertura de INV-5: valores exactos
 

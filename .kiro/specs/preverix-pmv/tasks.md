@@ -1,8 +1,8 @@
 # tasks.md — Lista de tareas de implementación PREVERIX
 
-**Versión:** 1.0 · Día 2 · 4 de diciembre de 2026  
-**Estado:** todas las tareas están pendientes. No se ha ejecutado ninguna tarea de construcción.  
-**Insumo del Día 3.** Este archivo no se modifica durante el Día 2.
+**Versión:** 1.6 · Enmiendas D3-1 a D3-13 · 7 de diciembre de 2026  
+**Estado:** T-001 a T-005, T-009, T-011, T-012, T-021, T-030, T-033 y T-034 completadas; T-018, T-028 y T-031 parcialmente completadas. El esquema/seed se verificaron en bases aisladas; P1–P4 se probaron desde un único servidor contra `preverix_video_dia3`. Las integraciones posteriores, las grabaciones y las explicaciones personales siguen pendientes.  
+**Nota:** esta actualización documenta D3-13, las pruebas anteriores en `preverix_aceptacion_dia3_p4` y la base de video nueva `preverix_video_dia3`. No se borró ninguna base conservada ni se marca terminado el Día 3.
 
 ---
 
@@ -11,7 +11,7 @@
 - **ID:** `T-NNN` con tres dígitos.
 - **Dependencias:** IDs de tareas que deben completarse antes de iniciar esta.
 - **Requisitos:** IDs de `requirements.md` que esta tarea satisface parcial o totalmente.
-- **Estado:** todas `pendiente`.
+- **Estado:** cada tarea conserva su estado explícito.
 
 ---
 
@@ -19,46 +19,46 @@
 
 ### T-001 — Crear estructura de carpetas de la aplicación
 
-**Descripción:** crear el árbol de directorios de la aplicación web PHP dentro del repositorio: `app/`, `app/src/`, `app/src/validators/`, `app/src/services/`, `app/public/`, `app/public/css/`, `app/public/js/`, `app/templates/`.  
+**Descripción:** crear la estructura PHP necesaria para P1: `app/`, configuración de ejemplo, `app/src/`, validadores y servicios, `app/public/`, `app/public/css/` y `app/templates/`. Se omiten carpetas vacías sin uso, como `app/public/js/`.  
 **Dependencias:** ninguna.  
 **Requisitos:** todos (infraestructura base).  
-**Estado:** pendiente.
+**Estado:** completada; estructura y archivos usados por P1 creados.
 
 ---
 
 ### T-002 — Crear archivo de configuración y conexión PDO
 
-**Descripción:** crear `.env` con las variables de entorno (`DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASS`, `GEMINI_API_KEY`). Crear `app/src/Database.php` con conexión PDO a MySQL (charset UTF-8, modo excepción). Verificar que `.env` está en `.gitignore`.  
+**Descripción:** crear `app/config.example.php` sin credenciales reales y `app/src/Database.php` con PDO y `pdo_mysql`, compatible con PHP 8.0.30 y MariaDB 10.4.32 (charset `utf8mb4`, modo excepción y consultas preparadas nativas). Guardar la configuración real en `app/config.php`, ignorado por Git antes de crearlo; no crear `.env` ni integrar credenciales de Gemini en esta etapa. El stack del curso se denomina PHP + MySQL sobre XAMPP; la instalación comprobada es MariaDB, no MySQL 8.  
 **Dependencias:** T-001.  
 **Requisitos:** R-01 (infraestructura para validaciones de BD).  
-**Estado:** pendiente.
+**Estado:** completada; configuración real ignorada por Git y conexión PDO probada mediante HTTP.
 
 ---
 
 ### T-003 — Crear DDL de los catálogos cerrados e insertar valores fijos
 
-**Descripción:** crear y ejecutar el DDL de `cat_estado_evidencia` y `cat_estado_vigencia` con sus campos (`id`, `codigo UNIQUE NOT NULL`, `etiqueta NOT NULL`, `descripcion`). Insertar exactamente los siete estados de evidencia y los tres de vigencia definidos en `reglas-preverix.md` sección D. No permitir INSERT adicionales desde la interfaz.  
+**Descripción:** incluir en `database/schema.sql` los dos catálogos con `codigo ENUM` de lista exacta, `UNIQUE`, `NOT NULL` y `CHECK (codigo <> '')`; incluir sus siete y tres filas fijas antes de crear/permitir afirmaciones. Proteger filas contra UPDATE/DELETE y bloquear afirmaciones si falta algún código. No importar en una base existente sin aprobación explícita.  
 **Dependencias:** T-002.  
 **Requisitos:** R-04, R-05, R-06 (catálogos de estados).  
-**Estado:** pendiente.
+**Estado:** completada; catálogo y restricciones verificadas en bases temporales aisladas.
 
 ---
 
 ### T-004 — Crear DDL de las 10 tablas de dominio
 
-**Descripción:** crear y ejecutar el DDL completo de: `organizacion`, `sede`, `cargo`, `persona`, `vinculo`, `fuente`, `afirmacion`, `expediente`, `celda_matriz`, `accion_r01`. Aplicar todas las restricciones del diseño: `NOT NULL`, `FOREIGN KEY … RESTRICT`, `DEFAULT`, la restricción de `id_afirmacion_raiz` y el índice `UNIQUE (id_afirmacion_raiz, version)` en `afirmacion` para impedir números de versión duplicados. Verificar que `persona` no tiene columnas `correo` ni `telefono_personal`.  
+**Descripción:** generar `database/schema.sql` compatible con MariaDB 10.4.32, con InnoDB, `utf8mb4`, las 10 tablas de dominio y los dos catálogos. Aplicar `NOT NULL`, `CHECK`, `ENUM`, FK RESTRICT, índices, simulación DEMO, validación en base del sujeto polimórfico y triggers de inmutabilidad/versionado. `expediente` incluye país y objetivo obligatorios. La raíz de historial es `BINARY(16) NOT NULL`, suministrada por el servidor al insertar v1; la columna generada de raíz actual no referencia `AUTO_INCREMENT`. Verificar estáticamente que `persona` no tiene `correo` ni `telefono_personal`; importar únicamente en una base temporal aprobada y no en la definitiva sin autorización.  
 **Dependencias:** T-003.  
 **Requisitos:** R-01, R-02, R-06, R-07, R-10 (integridad del modelo).  
-**Estado:** pendiente.
+**Estado:** completada; importación y pruebas de DDL realizadas solo en bases temporales aisladas.
 
 ---
 
 ### T-005 — Insertar datos iniciales del expediente y las nueve celdas de la matriz
 
-**Descripción:** insertar el expediente de Minera Las Bambas con los valores fijos del D0 (cliente, oferta, sector, profundidad `estandar_9_celdas`, modo `desde_cero`, formato `pdf`, hito `R00_pendiente`). Insertar las nueve filas de `celda_matriz` con las tres familias × tres niveles definidos en el D0, con `aplicable = 1` y prioridades P1/P2 según la matriz del D0 sección F.  
+**Descripción:** cuando se autorice `seed.sql` y se documenten las fuentes oficiales, insertar el expediente con cliente, país, oferta, objetivo y demás valores aprobados por el equipo, además de las decisiones fijas del D0. No inventar los valores de país u objetivo. Insertar las nueve celdas según el D0. El seed tendrá ocho personas y todas serán simuladas, con nombre `Persona Simulada NN` e identificador DEMO-NNN.  
 **Dependencias:** T-004.  
 **Requisitos:** R-09, R-13.  
-**Estado:** pendiente.
+**Estado:** completada; `seed.sql` se importó y verificó en `preverix_prueba_dia3_seed_d3_10` y, al comprobar que no existía, en la nueva `preverix_video_dia3`. No se sobrescribió el seed ni se importó en una base definitiva.
 
 ---
 
@@ -93,16 +93,16 @@
 
 ### T-009 — Implementar `AfirmacionValidator`
 
-**Descripción:** crear `app/src/validators/AfirmacionValidator.php`. Validar: `id_fuente` existente en BD (FK); `sujeto`, `atributo`, `valor`, `cita_literal` no vacíos; `id_estado_evidencia` e `id_estado_vigencia` existentes en catálogos; si `id_celda` presente, existente en `celda_matriz`; lógica de bloqueo de `confirmado_cliente` sin validación de usuario (R-04).  
+**Descripción:** crear `app/src/validators/AfirmacionValidator.php`. Validar: `id_fuente` existente en el expediente; tipo e ID coinciden con entidad existente; sujetos simulados usan fuente simulada y sujetos reales no usan fuentes simuladas; sujeto, atributo, valor y cita no vacíos; estados exactos; bloquear `confirmado_cliente` sin validación de usuario. La base vuelve a validar referencias y la regla de persona simulada mediante triggers.  
 **Dependencias:** T-003, T-004.  
 **Requisitos:** R-01, R-04, R-06 (INV-1, INV-4, INV-5).  
-**Estado:** pendiente.
+**Estado:** completada; validación y pruebas P4 documentadas en `docs/bitacora-dia3.md`.
 
 ---
 
 ### T-010 — Implementar `VinculoValidator`
 
-**Descripción:** crear `app/src/validators/VinculoValidator.php`. Validar: `id_persona` e `id_organizacion` obligatorios y existentes; `id_cargo` existente si presente; rechazo de vínculos reales sustentados únicamente en datos DEMO.  
+**Descripción:** crear `app/src/validators/VinculoValidator.php`. Validar: `id_persona` e `id_organizacion` obligatorios y existentes; `id_cargo` existente si presente; correspondencia de organización para sede/cargo; vínculo simulado con `es_simulada = 1` y código `DEMO-`; rechazar vínculo real sustentado únicamente en datos DEMO.  
 **Dependencias:** T-004.  
 **Requisitos:** R-02, R-07 (INV-3, INV-8).  
 **Estado:** pendiente.
@@ -111,21 +111,21 @@
 
 ## Bloque 2 — Capa de servicios
 
-### T-011 — Implementar `AfirmacionService::insertar()`
+### T-011 — Implementar `AfirmacionService::insert()`
 
-**Descripción:** crear `app/src/services/AfirmacionService.php`, método `insertar()`. Llama a `AfirmacionValidator`; en transacción: INSERT de la fila con `version = 1`, `es_historico = 0`; UPDATE de `id_afirmacion_raiz = LAST_INSERT_ID()`. Registra rechazos en log de validación. Devuelve lista de aceptadas y rechazadas con motivos.  
+**Descripción:** crear `app/src/services/AfirmacionService.php`, método `insert()`. Llama a `AfirmacionValidator`; el servidor genera la raíz con `random_bytes(16)` y la enlaza mediante parámetro preparado binario en una fila con `version = 1`, `es_historico = 0` y `id_afirmacion_raiz_referencia = NULL`. Si falla `random_bytes`, cancela antes de insertar, sin fallback. La raíz es el identificador real, no un valor provisional; registra rechazos explícitamente.  
 **Dependencias:** T-009.  
 **Requisitos:** R-01, R-10 (INV-1, INV-6).  
-**Estado:** pendiente.
+**Estado:** completada; alta válida, controles de fuente/CSRF y fallo inyectado del generador probados en la base de aceptación P4.
 
 ---
 
-### T-012 — Implementar `AfirmacionService::corregir()` (versionado transaccional)
+### T-012 — Implementar `AfirmacionService::correct()` (versionado transaccional)
 
-**Descripción:** método `corregir()` en `AfirmacionService`. Recibe `id_afirmacion_raiz` y `version_esperada` del cliente. En transacción con `FOR UPDATE`: (1) verificar exactamente una versión activa; (2) comparar `version_esperada` con la versión bloqueada — si difieren, ROLLBACK («conflicto: la afirmación fue modificada desde que la leíste; versión actual: N, versión esperada: M»); (3) UPDATE a `es_historico = 1` con `AND version = :version_esperada` como guarda; (4) si el UPDATE no afecta exactamente una fila, ROLLBACK; (5) INSERT con `version = version_esperada + 1`. El índice UNIQUE `(id_afirmacion_raiz, version)` en MySQL actúa como última barrera contra versiones duplicadas.  
+**Descripción:** método `correct()` en `AfirmacionService`, compatible con PHP 8.0.30 y MariaDB 10.4.32. Recibe el `id_afirmacion` de una versión concreta y `version_esperada`; no confía en una raíz enviada por el cliente. En transacción con `FOR UPDATE`, obtiene la raíz binaria de la fila bloqueada, verifica exactamente una versión activa y el número esperado, cambia únicamente `es_historico` de 0 a 1 y crea la nueva fila con la raíz obtenida, referencia al `id_afirmacion` de v1 y versión +1. El trigger comprueba que raíz, sujeto y atributo no cambien y que la versión sea consecutiva; índices únicos de raíz/versión y raíz activa bloquean duplicados. Ante cualquier fallo, ROLLBACK explícito.  
 **Dependencias:** T-011.  
 **Requisitos:** R-10 (INV-6).  
-**Estado:** pendiente.
+**Estado:** completada; v1/v2, conflicto obsoleto, concurrencia de dos procesos y rollback tras fallo del INSERT probados y documentados.
 
 ---
 
@@ -176,16 +176,16 @@
 
 ## Bloque 3 — Pantallas (controladores y vistas HTML/CSS/JS)
 
-### T-018 — Pantalla P-01: Ficha del expediente
+### T-018 — Pantalla P1: Ficha del expediente
 
-**Descripción:** `app/public/ficha.php` + plantilla. Muestra campos del expediente (cliente, oferta, sector, profundidad, modo, formato). Permite editar oferta y notas; guarda fecha de última modificación. Botones para marcar R00/R01 cumplido con confirmación explícita (bloqueo si hay RFQ DEMO activa para R01).  
+**Descripción:** `app/public/ficha.php` + plantilla. Exige cliente, país, oferta y objetivo; muestra sector, ruta/hito y decisiones fijas (profundidad, modo y formato). Conserva edición y fecha de modificación, rechaza duplicar el expediente y persiste cambios. El cambio de hito permanece bloqueado hasta contar con evidencia y confirmación; esa parte no se implementa en P1.  
 **Dependencias:** T-005.  
 **Requisitos:** R-09, R-13.  
-**Estado:** pendiente.
+**Estado:** parcialmente completada; alta, edición, validación, persistencia, escape HTML y CSRF probados. La transición de hitos queda explícitamente pendiente.
 
 ---
 
-### T-019 — Pantalla P-02: Registro y gestión de fuentes
+### T-019 — Registro y gestión de fuentes (componente posterior; no pantalla Día 3)
 
 **Descripción:** `app/public/fuentes.php`. Formulario para registrar fuentes: URL/documento, autor, sección, fecha de consulta (obligatoria), fecha del dato (opcional), tipo de fuente. Llama a `FuenteValidator`. Lista fuentes del expediente con estado de vigencia derivado.  
 **Dependencias:** T-006.  
@@ -194,7 +194,7 @@
 
 ---
 
-### T-020 — Pantalla P-03: Extractor IA
+### T-020 — Extractor IA (posterior al Día 3)
 
 **Descripción:** `app/public/extractor.php`. Área de texto para pegar el texto de la fuente. Selector de fuente registrada. Botón «Extraer». Muestra vista previa de candidatos aceptados (con sujeto, atributo, valor, estado sugerido) y rechazados (con motivo). Botón «Confirmar e insertar». Etiqueta DEMO si algún candidato tiene `es_simulada`.  
 **Dependencias:** T-013.  
@@ -203,16 +203,16 @@
 
 ---
 
-### T-021 — Pantalla P-04: Directorio y mapa
+### T-021 — Pantalla P2: Directorio
 
-**Descripción:** `app/public/directorio.php`. Lista de cargos/personas/vínculos con filtros por familia, nivel y estado de evidencia. Mapa 3×3 de celdas con indicadores de cobertura (con evidencia / vacía / en conflicto / solo sugerencias). Sección separada para afirmaciones sin clasificar. Estilo visual diferenciado para `sugerido_preverix`. «Titular: no documentado» si cargo sin vínculo.  
+**Descripción:** `app/public/directorio.php` + plantilla. Lista cargos y personas sin duplicarlos por joins; filtros combinables por tipo (cargos/personas/ambos), familia, nivel, estado de evidencia y vigencia con opción «Todos». Estado y vigencia deben coincidir en la misma afirmación actual. Familia/nivel de personas se determinan por un cargo vinculado; sin esos filtros, personas con vínculo y cargo NULL siguen visibles sin familia/nivel inventados. Muestra título original, idioma y traducción, estados por afirmación, etiquetas DEMO, sugerencias diferenciadas, cargos sin titular y personas sin cargo. Solo presenta `es_historico=0`, separado de la vigencia factual `historico`. El mapa 3×3 sigue como capacidad general posterior al alcance mínimo de cuatro pantallas.  
 **Dependencias:** T-004, T-005.  
-**Requisitos:** R-02, R-05, R-11, R-12.  
-**Estado:** pendiente.
+**Requisitos:** R-02, R-05, R-11, R-12, R-18.  
+**Estado:** completada; filtros, combinaciones, casos sin asignación, versiones actuales y presentación DEMO probados contra la base demo.
 
 ---
 
-### T-022 — Pantalla P-05: Conflictos y revisión
+### T-022 — Conflictos y revisión (componente posterior al Día 3)
 
 **Descripción:** `app/public/conflictos.php`. Lista de afirmaciones con estado `pendiente_conflicto` mostrando ambas versiones, fuentes y atributo discrepante. Vista de historial de versiones de cualquier afirmación (todas las filas con mismo `id_afirmacion_raiz`, ordenadas por `version`). Botón para resolver conflicto (genera nueva versión vía `AfirmacionService::corregir()`).  
 **Dependencias:** T-012.  
@@ -275,7 +275,7 @@
 **Descripción:** ejecutar la prueba del criterio R-01.1: intentar insertar una afirmación con `id_fuente` nulo o inexistente; verificar rechazo en PHP y en MySQL (FK). Verificar que el log de validación contiene el motivo correcto y que el total de afirmaciones no aumenta.  
 **Dependencias:** T-011.  
 **Requisitos:** R-01.  
-**Estado:** pendiente.
+**Estado:** parcial; P4 rechazó por HTTP una fuente ausente y una fuente inexistente manipulada. En `preverix_video_dia3`, `id_fuente=NULL` falló directamente con MariaDB 1048 y el conteo permaneció 26 antes/después; la comprobación específica del log de aplicación sigue pendiente.
 
 ---
 
@@ -290,10 +290,10 @@
 
 ### T-030 — Prueba INV-6: versionado concurrente
 
-**Descripción:** simular dos correcciones concurrentes sobre la misma `id_afirmacion_raiz`. Verificar que solo una transacción tiene éxito (INSERT + UPDATE) y la otra recibe ROLLBACK con mensaje «conflicto de versión concurrente». Verificar que no existen dos filas con `es_historico = 0` para el mismo `id_afirmacion_raiz`.  
+**Descripción:** simular dos correcciones concurrentes sobre la misma raíz binaria obtenida desde la fila bloqueada. Verificar que solo una transacción tiene éxito (INSERT + UPDATE) y la otra recibe ROLLBACK con mensaje «conflicto de versión concurrente». Verificar rechazo de raíz/sujeto/atributo incorrectos, versiones duplicadas, dos filas actuales y `version_esperada` desactualizada; ante fallo del INSERT de v2, verificar rollback completo y conservación de v1 como actual.  
 **Dependencias:** T-012.  
 **Requisitos:** R-10.  
-**Estado:** pendiente.
+**Estado:** completada; las restricciones de raíz, sujeto/atributo, versiones únicas y versión actual se probaron directamente; P4 verificó versión esperada obsoleta, concurrencia (solo un proceso prospera) y rollback tras fallo del INSERT. Resultados y SQLSTATE documentados en `docs/bitacora-dia3.md`.
 
 ---
 
@@ -302,7 +302,7 @@
 **Descripción:** verificar criterios R-07.1 y R-07.8: (a) `DEMO-001` con nombre «Persona Simulada 01» se acepta; (b) `DEMO-001` con nombre «Juan Pérez» se rechaza; (c) identificador `NULL` sin `es_simulada` se acepta si tiene fuente oficial; (d) persona real con fuente oficial del cliente se acepta; (e) tabla `persona` no tiene columnas `correo` ni `telefono_personal` (verificar DDL).  
 **Dependencias:** T-007.  
 **Requisitos:** R-07.  
-**Estado:** pendiente.
+**Estado:** parcial; P4 rechazó por HTTP una afirmación de persona simulada con fuente real. Los demás casos definidos en esta tarea siguen pendientes.
 
 ---
 
@@ -312,6 +312,24 @@
 **Dependencias:** T-014.  
 **Requisitos:** R-08.  
 **Estado:** pendiente.
+
+---
+
+### T-033 — Pantalla P3: Detalle con evidencia e historial
+
+**Descripción:** crear `app/public/detalle.php`, servicio y plantilla. Mostrar afirmaciones por atributo con cita, fuente, autor/sección, fechas separadas, estado, vigencia y atestación separada. Admitir los cinco tipos de sujeto permitidos; en cargos, mostrar `titulo_original`, `idioma_titulo` y `titulo_es`; en personas, vínculos y cargos opcionales. Mostrar versiones agrupadas por raíz y número, distinguiendo versión actual, reemplazada y vigencia factual; enlaces solo a URL HTTP/HTTPS válidas de fuentes no simuladas. Validar tipo/ID con HTTP 400/404 y mantener errores internos ocultos.
+**Dependencias:** T-004, T-005, T-011, T-012.
+**Requisitos:** R-01, R-02, R-06, R-10, R-18.
+**Estado:** completada; pruebas de cargos/personas ejecutadas previamente y rutas organización/vínculo verificadas durante la integración P4; el seed no contiene sedes.
+
+---
+
+### T-034 — Pantalla P4: Registrar y corregir afirmación
+
+**Descripción:** implementar P4 en `app/public/afirmacion.php` y su plantilla; exigir sujeto y fuente del expediente, contenido/cita y estados exactos; validar DEMO y atestación explícita. El alta crea v1 con `random_bytes(16)` en servidor; la corrección usa `AfirmacionService::correct()`, `FOR UPDATE` y `version_esperada`, actualiza solo `es_historico` y revierte toda la transacción si falla el INSERT. Proteger POST con CSRF, usar PDO preparado, errores seguros y PRG al detalle del sujeto. Mantener P1–P3.
+**Dependencias:** T-009, T-011, T-012. P4 selecciona fuentes ya registradas; T-006 sigue pendiente para el módulo de registro/gestión de fuentes.
+**Requisitos:** R-01, R-04, R-10, R-18.
+**Estado:** completada; resultados de HTTP, versión, concurrencia, rollback y fallo de raíz en `docs/bitacora-dia3.md`. V1/V4 frente a cámara siguen pendientes.
 
 ---
 
@@ -325,12 +343,13 @@ T-001 → T-002 → T-003 → T-004 → T-005
               T-011 → T-012, T-013 → T-025, T-029
               T-014 → T-023, T-026, T-032
               T-015 → T-016 → T-017, T-027
-              T-018..T-024 (pantallas, dependen de servicios respectivos)
+              T-018, T-021, T-033, T-034 (cuatro pantallas Día 3)
+              T-019, T-020, T-022..T-027 (módulos posteriores, dependen de servicios)
               T-028, T-030, T-031 (pruebas, dependen de servicios)
 ```
 
 ## Precisión de revisión final
 
-Para T-004/T-012 e INV-6, implementar también la unicidad de la raíz actual mediante columna generada e índice UNIQUE, además de UNIQUE(raíz, versión), bloqueo y versión esperada. Ver design.md §5.3 y §5.8. La inicialización con raíz provisional 0 permanece dentro de una transacción; un conflicto debe hacer rollback. Al implementar, comprobar compatibilidad del motor y reintentar el alta solo tras revertirla.
+Para T-004/T-011/T-012 e INV-6, `id_afirmacion` sigue siendo AUTO_INCREMENT y `id_afirmacion_raiz BINARY(16)` la genera el servidor con `random_bytes(16)` al insertar v1. Versiones posteriores reutilizan la raíz leída bajo bloqueo; el parámetro recibido del cliente identifica una versión concreta, no una raíz arbitraria. La FK a la v1 y las referencias a versiones concretas usan `id_afirmacion`. Mantener `UNIQUE(raíz, versión)`, índice único de raíz actual, validación de sujeto/atributo, `FOR UPDATE`, `version_esperada`, parámetros preparados binarios y ROLLBACK explícito. Mostrar/transportar la raíz como 32 dígitos hexadecimales validados. Si `random_bytes` falla, abortar el alta sin INSERT. No marcar T-004/T-011/T-012 como hechas por redactar o generar el esquema; la importación definitiva requiere autorización.
 
-La identidad del sujeto debe validarse por tipo e ID contra entidad existente, no por nombre. El alta de persona real exige afirmación de identidad respaldada oficialmente. Estas precisiones no marcan ninguna tarea como realizada.
+La identidad del sujeto debe validarse por tipo e ID contra entidad existente en trigger, no por nombre ni solo por PHP. Una afirmación sobre persona simulada requiere fuente simulada. Las ocho personas futuras de `seed.sql` serán simuladas. La instalación local es MariaDB 10.4.32 y PHP 8.0.30; usar sintaxis compatible, sin llamar MySQL 8 al servidor ni usar sintaxis exclusiva de PHP 8.1. Estas precisiones no marcan ninguna tarea como realizada.

@@ -23,33 +23,38 @@ R00 identifica un cargo o canal respaldado; R01 exige una RFQ oficial recibida, 
 | Ruta | Contenido |
 |------|-----------|
 | [`README.md`](README.md) | Este archivo |
-| [`.gitignore`](.gitignore) | Exclusiones de Git (incluye `.env`) |
+| [`.gitignore`](.gitignore) | Exclusiones de Git (incluye `.env` y `app/config.php`) |
+| **Aplicación Día 3** | |
+| [`app/`](app/) | Configuración de ejemplo, conexión PDO y pantallas P1–P4 |
+| [`database/schema.sql`](database/schema.sql) | Esquema MariaDB del Día 3 |
+| [`database/seed.sql`](database/seed.sql) | Datos iniciales y fixtures DEMO |
 | **Steering** | |
 | [`.kiro/steering/product.md`](.kiro/steering/product.md) | Qué es PREVERIX, usuario, seis componentes y fuera de alcance |
 | [`.kiro/steering/tech.md`](.kiro/steering/tech.md) | Stack obligatorio (PHP, MySQL, Gemini, MCP Python, n8n) |
 | [`.kiro/steering/structure.md`](.kiro/steering/structure.md) | Carpetas, convenciones de nombres y etiqueta DEMO |
 | [`.kiro/steering/reglas-preverix.md`](.kiro/steering/reglas-preverix.md) | Seis reglas del caso, regla de datos, ocho invariantes y catálogos de estados |
 | **Especificación** | |
-| [`.kiro/specs/preverix-pmv/requirements.md`](.kiro/specs/preverix-pmv/requirements.md) | 17 requisitos (R-01 a R-17) con historias de usuario y criterios EARS |
+| [`.kiro/specs/preverix-pmv/requirements.md`](.kiro/specs/preverix-pmv/requirements.md) | Requisitos R-01 a R-18 con historias de usuario y criterios EARS |
 | [`.kiro/specs/preverix-pmv/design.md`](.kiro/specs/preverix-pmv/design.md) | Arquitectura C4, modelo ER (10 tablas + 2 catálogos), versionado transaccional con `version_esperada`, contratos JSON con fixtures etiquetados y 7 pantallas |
-| [`.kiro/specs/preverix-pmv/tasks.md`](.kiro/specs/preverix-pmv/tasks.md) | 32 tareas de implementación en 5 bloques (insumo Día 3, todas pendientes) |
+| [`.kiro/specs/preverix-pmv/tasks.md`](.kiro/specs/preverix-pmv/tasks.md) | Tareas de implementación y estado actual |
 | **Documentación** | |
 | [`docs/D0.pdf`](docs/D0.pdf) | D0 corregido para el Día 2, cuatro páginas A4; original conservado fuera del repositorio. |
 | [`docs/validacion.md`](docs/validacion.md) | Trazabilidad D0→requisitos, invariantes, correcciones (C-01 a C-08c) y registro de IA |
 | [`docs/adr/ADR-001-integridad-de-afirmaciones.md`](docs/adr/ADR-001-integridad-de-afirmaciones.md) | ADR: dónde se hace cumplir INV-1 (PHP + MySQL, dos capas) |
 | [`docs/adr/ADR-002-historial-versionado.md`](docs/adr/ADR-002-historial-versionado.md) | ADR: implementación del historial sin sobrescritura — INV-6 (patrón append-only) |
+| [`docs/bitacora-dia3.md`](docs/bitacora-dia3.md) | Prompts, enmiendas, fuentes y resultados observados del Día 3 |
 
 ---
 
-## Estado del Día 2
+## Estado de la especificación del Día 2 (histórico)
 
 | Entregable | Estado |
 |-----------|--------|
 | Repositorio público en GitHub | [2411110127-lab/preverix-equipo-horizonte](https://github.com/2411110127-lab/preverix-equipo-horizonte); publicado; primera subida verificada por coincidencia de commit local y remoto. |
 | Cuatro archivos de steering | ✅ Completos |
-| `requirements.md` v1.1 (R-01 a R-17) | ✅ Aprobado |
+| `requirements.md` v1.1 (R-01 a R-17) | ✅ Aprobado en la etapa del Día 2 |
 | `design.md` v1.3 (fixtures etiquetados, versionado, cardinalidades) | ✅ Contenido revisado y publicado |
-| `tasks.md` (32 tareas, todas pendientes) | ✅ Contenido revisado y publicado |
+| `tasks.md` | ✅ Contenido revisado y publicado en la etapa del Día 2 |
 | `docs/D0.pdf` | Presente, corregido y revisado visualmente: cuatro páginas A4, 11 puntos. |
 | `docs/validacion.md` | ✅ Contenido verificado (bloques A–D, C-01 a C-08c, Prompt 1 íntegro confirmado por el estudiante) |
 | `docs/adr/ADR-001-integridad-de-afirmaciones.md` | ✅ Contenido verificado |
@@ -57,10 +62,115 @@ R00 identifica un cargo o canal respaldado; R01 exige una RFQ oficial recibida, 
 | Sin claves de API en el repositorio | ✅ `.env` en `.gitignore` |
 | Prompt 1 (apertura de sesión) en validacion.md bloque D | Texto completo incorporado, confirmado por el estudiante. |
 
+## Día 3 — P1, P2, P3 y P4
+
+P1 permite crear el expediente inicial cuando aún no existe y editar el único expediente de la organización. La base de video `preverix_video_dia3` parte de `schema.sql` y `seed.sql`, ya contiene el expediente del seed y abre P1 en modo edición. P2 Directorio, P3 Detalle y P4 Registrar/corregir están disponibles desde un único servidor y una única base. Las pruebas de escritura anteriores se conservaron en `preverix_aceptacion_dia3_p4`; no se mezclan con la base limpia de video.
+
+### Instalación local
+
+Entorno comprobado: XAMPP en `C:\xampp`, PHP 8.0.30, MariaDB 10.4.32 y extensión `pdo_mysql`. El servidor PHP integrado atiende solo en `127.0.0.1:8001`; MariaDB atiende en `127.0.0.1:3306`; el nombre de base para P1–P4 es `preverix_video_dia3`. Todas las pantallas usan la conexión PDO común de `app/config.php`; la variable `PREVERIX_DB_NAME` selecciona la base sin cambiar credenciales. `app/config.php` está ignorado por Git y no está versionado. No copies credenciales a este README ni al repositorio.
+
+1. Inicia MariaDB desde XAMPP. Si falta `app/config.php`, copia `app/config.example.php` con `Copy-Item app\config.example.php app\config.php` y completa allí host, puerto, base, usuario y contraseña locales. No muestres ni guardes la contraseña en el README, comandos ni archivos de prueba.
+2. Solo si `preverix_video_dia3` no existe, abre el cliente MariaDB desde la raíz del repositorio:
+
+   ```powershell
+   C:\xampp\mysql\bin\mysql.exe --host=127.0.0.1 --port=3306 --user=USUARIO_LOCAL --password
+   ```
+
+   El cliente pedirá la contraseña sin incluirla en el comando. En el prompt SQL comprueba el nombre y crea/importa únicamente si `SHOW DATABASES LIKE 'preverix_video_dia3';` no devuelve filas:
+
+   ```sql
+   CREATE DATABASE preverix_video_dia3 CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+   USE preverix_video_dia3;
+   SOURCE database/schema.sql;
+   SOURCE database/seed.sql;
+   ```
+
+   Si la base ya existe, no ejecutes estos comandos ni reimportes el seed. La base de video actual ya fue importada y verificada; el seed no se sobrescribe.
+3. Desde la raíz del repositorio inicia el servidor local, en la misma PowerShell:
+
+   ```powershell
+   $env:PREVERIX_DB_NAME='preverix_video_dia3'
+   C:\xampp\php\php.exe -S 127.0.0.1:8001 -t app\public
+   ```
+
+4. Usa **http://127.0.0.1:8001/** como base única. Mantén el servidor ligado a `127.0.0.1`; no lo expongas a la red. P1–P4 apuntan a la misma base `preverix_video_dia3`:
+
+   | Pantalla | URL |
+   |---|---|
+   | P1 — Ficha del expediente | `http://127.0.0.1:8001/ficha.php` |
+   | P2 — Directorio | `http://127.0.0.1:8001/directorio.php` |
+   | P3 — Detalle | `http://127.0.0.1:8001/detalle.php?tipo=cargo&id=4` |
+   | P4 — Registrar/corregir | `http://127.0.0.1:8001/afirmacion.php` |
+
+### Recorridos reproducibles
+
+- **Edición:** en `preverix_video_dia3`, abre la ficha ya cargada, cambia oferta o notas, guarda y recarga para comprobar persistencia. El recorrido no duplica el expediente.
+- **Alta inicial aislada de P1 (no es el servidor canónico P1–P4):** usa una base de aceptación nueva, con `schema.sql` solamente y una organización, sin filas en `expediente`. En el cliente MariaDB, crea una base nueva, importa el esquema e inserta la organización:
+
+  ```sql
+  CREATE DATABASE preverix_aceptacion_dia3_nueva CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+  USE preverix_aceptacion_dia3_nueva;
+  SOURCE database/schema.sql;
+  INSERT INTO organizacion
+      (razon_social, nombre_comercial, alias_es, alias_en, dominio_oficial)
+  VALUES
+      ('Minera Las Bambas S.A.', NULL, 'minera las bambas', 'las bambas', 'www.lasbambas.com');
+  ```
+
+  En otra PowerShell, configura `$env:PREVERIX_DB_NAME='preverix_aceptacion_dia3_nueva'`, inicia otro servidor en `127.0.0.1:8002` con `C:\xampp\php\php.exe -S 127.0.0.1:8002 -t app\public` y abre `http://127.0.0.1:8002/ficha.php`. Al guardar, la pantalla pasa a edición. No uses `seed.sql` en esta base. No borres la base sin autorización explícita.
+
+La aplicación no conecta Gemini, MCP ni n8n. La transición de hitos permanece bloqueada hasta que exista el flujo de evidencia y confirmación previsto por el diseño.
+
+### P2 — Directorio
+
+Abre **http://127.0.0.1:8001/directorio.php** desde la base de video. Los filtros de tipo, familia, nivel, estado de evidencia y vigencia se pueden combinar o limpiar con «Todos». Los filtros de estado y vigencia deben coincidir en una misma afirmación actual. En personas, familia/nivel describen solo un cargo vinculado; una persona cuyo vínculo tiene cargo NULL aparece cuando no se filtra por familia/nivel, con la indicación «Cargo no documentado».
+
+La vista lista solo versiones actuales (`es_historico=0`); la vigencia «Histórico» es un estado factual distinto. Los registros DEMO mantienen la etiqueta «Simulado» aunque su fixture use «Confirmado por el cliente»; tal clasificación no convierte el fixture en un hecho real. MMG permanece como fuente corporativa del grupo y no se reclasifica como fuente propia de la subsidiaria.
+
+### P3 — Detalle con evidencia
+
+Abre P3 desde «Ver detalle» en una tarjeta del directorio. La URL directa del cargo de ejemplo es **http://127.0.0.1:8001/detalle.php?tipo=cargo&id=4**. Ejemplos adicionales del seed: cargo C07 (`id=7`, titular no documentado), persona DEMO-007 (`id=7`, cargo no documentado), vínculo DEMO-VINCULO-004 (`id=4`, historial v1/v2) y cargo C05 (`id=5`, sugerencia diferenciada).
+
+La pantalla separa estado de evidencia, vigencia factual, versión, cita, fuente y fechas. Si la fecha del dato falta, muestra «Desconocida» sin copiar la fecha de consulta. La atestación del usuario se distingue de la cita; referencias simuladas se muestran como texto y no como enlaces. Tipos/IDs inválidos responden HTTP 400 y registros inexistentes HTTP 404. La vista se comprobó a 375 px sin desbordamiento horizontal y el enlace de retorno abre el directorio.
+
+### P4 — Registrar o corregir afirmación
+
+P4 está en **http://127.0.0.1:8001/afirmacion.php**, con el mismo servidor y la base de video `preverix_video_dia3`. Las pruebas de aceptación históricas siguen en `preverix_aceptacion_dia3_p4`, conservada y sin cambios; el servidor canónico ya no apunta a ella.
+
+**Recorrido V1 (alta):** abre P4, selecciona un cargo DEMO y una fuente DEMO del expediente, escribe atributo/valor/cita, elige estado y vigencia, guarda y sigue la redirección al detalle. Recarga para comprobar persistencia; la raíz no se envía desde el navegador.
+
+**Recorrido V4 (corrección):** abre **http://127.0.0.1:8001/detalle.php?tipo=vinculo&id=4**. En `DEMO-VINCULO-004`, pulsa «Corregir» en la v2 actual, revisa la versión indicada, cambia valor/cita y guarda. Al desplegar el historial, v1 y v2 deben conservar sus contenidos y quedar reemplazadas; v3 queda actual. El estado de vigencia aparece por separado. El recorrido es reproducible y no se declara grabado.
+
+**Registros reproducibles V2–V5:** V2, cargo `id=4` / `DEMO-CARGO-004`, «Simulated Contracts Manager» (`en`) y «Gerencia Simulada de Contratos». V3, cargo `id=7` / `DEMO-CARGO-007` sin titular y persona `id=7` / `DEMO-007` con vínculo `id_cargo=NULL`. V4, vínculo `id=4` / `DEMO-VINCULO-004`, afirmaciones `id=25` v1 histórica e `id=26` v2 actual; desde el detalle corrige v2 para crear v3 sin sobrescribir las anteriores. V5, afirmación `id=4` sobre cargo DEMO-CARGO-001 con «Confirmado por el cliente» y afirmación `id=8` sobre cargo DEMO-CARGO-005 con «Sugerido por PREVERIX». Ambas mantienen «Simulado» y usan fuentes DEMO: los estados de fixture no acreditan hechos reales.
+
+**V1 en phpMyAdmin — prueba negativa de fuente obligatoria:** selecciona `preverix_video_dia3`. En esta base limpia, organización y expediente son `id=1`; estado de evidencia `id=4` (`reportado_tercero`) y vigencia `id=2` (`vigencia_pendiente`). Ejecuta el conteo, luego SOLO el INSERT (debe fallar), y por último el conteo posterior:
+
+```sql
+SELECT COUNT(*) AS afirmaciones_antes FROM afirmacion;
+
+INSERT INTO afirmacion
+    (id_afirmacion_raiz, id_afirmacion_raiz_referencia, id_fuente,
+     id_expediente, sujeto, tipo_sujeto, id_sujeto, atributo, valor,
+     cita_literal, id_estado_evidencia, id_estado_vigencia, version,
+     es_historico, id_celda)
+VALUES
+    (UNHEX('F1000000000000000000000000000001'), NULL, NULL,
+     1, 'Minera Las Bambas S.A.', 'organizacion', 1,
+     'prueba_v1_fuente_obligatoria',
+     'Fixture de aceptación no insertada',
+     'Cita sintética para probar NOT NULL de id_fuente',
+     4, 2, 1, 0, NULL);
+
+SELECT COUNT(*) AS afirmaciones_despues FROM afirmacion;
+```
+
+Resultado ya verificado por PDO contra MariaDB 10.4.32: `SQLSTATE 23000`, código `1048`, `Column 'id_fuente' cannot be null`; conteo `26` antes y `26` después. El INSERT tiene válidos los demás campos y el sujeto es la organización real; no activa la rama del trigger de personas simuladas. El SQL está listo para ejecutarse en phpMyAdmin; esta comprobación registrada se ejecutó por PDO, no desde la interfaz gráfica de phpMyAdmin. No desactives triggers ni restricciones.
+
 ## Entrega
 
 Repositorio: https://github.com/2411110127-lab/preverix-equipo-horizonte
 
-La carpeta contiene solo la especificación del Día 2. No hay aplicación implementada ni se han ejecutado las 32 tareas. Las comprobaciones realizadas son documentales: estructura, referencias locales, sintaxis y coherencia de JSON, trazabilidad y revisión visual del D0. No equivalen a pruebas de software ejecutadas ni garantizan una nota.
+Está implementada la infraestructura local necesaria y P1–P4. Las pruebas ejecutadas se registran en `docs/bitacora-dia3.md`. Las explicaciones personales del bloque B y las evidencias frente a cámara V1/V4/V2/V3/V5 siguen pendientes; no se declaran grabadas ni se marca terminado el Día 3.
 
-Publicación en Padlet pendiente del estudiante. Título sugerido: **D2 · Equipo Horizonte · Especificación PREVERIX**. Descripción: **ELOY FRANCESCO MATOS GUANDO — integrante único, responsable de todos los archivos.** La hora límite aplicable es la comunicada por la docente; no se alteran fechas de commits.
+Publicación en Padlet pendiente del estudiante. Título sugerido: **D3 · Equipo Horizonte · Base de evidencias PREVERIX**. Descripción: **ELOY FRANCESCO MATOS GUANDO — integrante único, responsable de todos los archivos.** La hora límite aplicable es la comunicada por la docente; no se alteran fechas de commits.
