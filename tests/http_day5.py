@@ -17,7 +17,7 @@ def check(b,label):
  print('OK:',label)
 for p in ['/mapa.php','/mapa.php?ensayo=1','/plan.php','/reporte.php','/informes.php','/estratega.php','/ensayo_a2.php']:
  status,html=request(p);check(status==200 and 'Warning:' not in html and 'Fatal error:' not in html,p+' HTTP 200 sin errores PHP')
-status,prompt=request('/estratega.php');check('Control previo obligatorio' in prompt and 'Versión: 3.0' in prompt,'Prompt versionado visible completo')
+status,prompt=request('/estratega.php');check('Control previo obligatorio' in prompt and 'Ayúdame a revisar por dónde empezar para ofrecer FRP' in prompt,'Prompt versionado visible completo')
 status,html=request('/ensayo_a2.php');token=re.search(r'name="csrf_token" value="([^"]+)"',html)[1]
 for mode in ['una','todas']:
  data=urllib.parse.urlencode({'csrf_token':token,'modo':mode}).encode();status,out=request('/ensayo_a2.php',data)

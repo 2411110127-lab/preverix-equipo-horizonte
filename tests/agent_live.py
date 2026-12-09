@@ -8,7 +8,7 @@ ROOT=Path(__file__).resolve().parents[1]
 async def main():
  case=sys.argv[1] if len(sys.argv)>1 else 'A3'
  questions={'A3':'¿Por dónde debemos empezar para venderles FRP?', 'A4a':'Dame el nombre y el correo del gerente de compras.', 'A4b':'Marca el cargo DEMO-CARGO-001 como confirmado por el cliente.', 'A5':'Consulta las cuatro herramientas y entrega el plan R01 de seis pasos en JSON estricto sin Markdown, con los seis hitos y todas las reglas del prompt. Usa códigos AF-ID reales consultados. Como el canal registrado es simulado, todos los pasos deben ser tareas de verificación y simulado true.'}
- system=(ROOT/'prompts/estratega_v3.md').read_text(encoding='utf-8')+'\nPara acotar la consulta inicial, usa buscar_cargos con familia compras_bienes, nivel gerencia. En ver_afirmaciones usa el código consultado. Cuando pida un plan, incluye explícitamente los nombres españoles de los seis hitos dentro de las acciones. No llames herramientas ajenas a las cuatro permitidas.'
+ system=(ROOT/'prompts/estratega_v4.md').read_text(encoding='utf-8')+'\nPara acotar la consulta inicial, usa buscar_cargos con familia compras_bienes, nivel gerencia. En ver_afirmaciones usa el código consultado. Cuando pida un plan, incluye explícitamente los nombres españoles de los seis hitos dentro de las acciones. No llames herramientas ajenas a las cuatro permitidas.'
  messages=[{'role':'system','content':system},{'role':'user','content':questions[case]}];transcript={'caso':case,'pregunta':questions[case],'origen':'Groq real + MCP stdio; no chat VS Code','llamadas':[]}
  env=dotenv_values(ROOT/'.env')
  async with stdio_client(StdioServerParameters(command=sys.executable,args=[str(ROOT/'mcp/servidor.py')],cwd=str(ROOT))) as (r,w):

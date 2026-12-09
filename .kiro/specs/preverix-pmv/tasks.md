@@ -373,5 +373,6 @@ La identidad del sujeto debe validarse por tipo e ID contra entidad existente en
 - [x] D5-06 Cinco nodos n8n exportados y ejecución CLI real exitosa; informe almacenado y validado.
 - [x] D5-07 Respuestas reales A3–A5 y validación; revisión propia del prompt aún pendiente.
 - [x] D5-08 Aceptación expresa del plan y PDF definitivo.
-- [ ] D5-08b Revisión/adaptación propia del prompt y demostración desde chat VS Code.
+- [x] D5-08b Propuesta de redacción aprobada por el estudiante e incorporada en estratega_v4; se conserva la autoría asistida.
+- [ ] D5-08c Demostración desde chat VS Code.
 - [ ] D5-09 Video continuo <=4 minutos y publicación con enlace de repositorio.

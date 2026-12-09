@@ -217,7 +217,7 @@ Código del auditor determinista, mapa de nueve celdas, cuatro herramientas MCP 
 1. Usa la base del Día 4 y aplica database/migrations/005_agentes.sql. En la instalación local tests/setup_dia5.php aplica esa migración a la base indicada por MCP_DB_NAME y genera N8N_APP_TOKEN en .env, sin mostrarlo.
 2. Arranca MariaDB y luego iniciar-dia5.cmd. No inicies otro servidor si 8004 ya está ocupado.
 3. Para el ensayo A2 crea una base nueva una sola vez: `php tests/setup_dia4.php preverix_test_dia4_d5_a2`. Nunca reimportes sobre una base existente. ensayo_a2.php usa transacciones revertidas y etiquetas de simulación.
-4. Reinicia PREVERIX en MCP: List Servers de VS Code para cargar buscar_cargos, ver_afirmaciones, ver_vacios y ver_expediente. Revisa/adapta prompts/estratega_v3.md; es un borrador generado con IA y no se atribuye autoría humana inicial.
+4. Reinicia PREVERIX en MCP: List Servers de VS Code para cargar buscar_cargos, ver_afirmaciones, ver_vacios y ver_expediente. Usa prompts/estratega_v4.md: incorpora la propuesta de redacción aprobada por el estudiante y conserva la autoría asistida y los controles técnicos.
 
 ### Recorrido
 
