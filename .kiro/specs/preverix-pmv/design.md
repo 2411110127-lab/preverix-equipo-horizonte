@@ -850,3 +850,18 @@ Experiencia permanece como afirmación de persona, sin crear cargo; una vacante 
 ### Límites
 
 Clave API todavía ausente. E1–E4 con modelo real no se han ejecutado. Las respuestas sintéticas de tests prueban el verificador, no calidad del modelo. Un reintento únicamente ante salida fuera de esquema, máximo dos respuestas; errores HTTP/cuota no generan bucles. La política anterior de reintento técnico no se acumula. El prompt v1 es borrador IA pendiente de revisión/redacción del estudiante.
+
+
+## D5-1 — Auditor, ruta B y orquestación (8 de diciembre de 2026)
+
+Esta enmienda sustituye para el Día 5 el contrato preliminar del auditor y del agente. No elimina el historial D2–D4.
+
+- Auditor determinista: AuditorService::run/state, sin IA. Cinco estados: no_aplica, sin_evidencia, solo_sugerida, evidencia_parcial, con_evidencia_cliente. Cuenta afirmaciones actuales (es_historico=0), pero solo admite para cobertura las de vigencia vigente_evidencia. Validado por el usuario no equivale a corroboración pública: se trata conservadoramente como parcial.
+- Una afirmación se asocia a la celda por la familia/nivel del cargo referido, o del cargo del vínculo documentado de una persona/vínculo. Sustituye la exigencia previa de id_celda no nulo: el extractor D4 no rellena esa columna. No se cuentan afirmaciones de organización como prueba de cargos. No se infiere autoridad de compra.
+- Los DEMO se cuentan como registros visibles, nunca como cobertura real. mapa.php?ensayo=1 muestra una proyección expresamente simulada. ensayo_a2.php usa otra base, inserta confirmaciones DEMO dentro de una transacción, audita y hace rollback. El estado cubierto de un ensayo no acredita hechos reales. Ninguna base existente se borra.
+- Las nueve celdas corresponden al D0, con las consultas críticas C1–C3 exactas en las tareas. Cada vacío tiene motivo y tarea determinista. Se conserva cobertura_total=false y la frase obligatoria literal si no quedan vacíos.
+- Ruta B: cuatro herramientas MCP de SELECT: buscar_cargos, ver_afirmaciones, ver_vacios y ver_expediente. ver_vacios usa una implementación Python equivalente de las reglas; tests de paridad comparan la salida con PHP. Se descartó invocar PHP como subproceso desde MCP porque se bloqueaba en este entorno Windows; el script CLI se conserva solo para diagnóstico.
+- Plan: importar JSON, validarlo y confirmar aceptación en plan.php con CSRF. Solo después PlanService::accept guarda el plan y sus acciones pendientes en una transacción. La huella evita duplicación por aceptación repetida. Las citas AF-ID deben existir y ser actuales en el expediente, y el destino debe corresponder a ellas. El primer paso cita el canal documentado. Confianza igual al estado exacto; pertinencia alta/media/baja independiente. Datos DEMO, sugeridos o con vigencia pendiente solo permiten tareas de verificación.
+- Reporte en una página imprimible desde navegador, PDF de ejemplo identificado como ensayo en base aislada; no simula la aceptación personal del estudiante.
+- n8n: cinco nodos, disparador manual inactivo; auditor → IF → resumen Groq a través de gateway PHP → persistencia. Rama sin vacíos guarda la frase de cierre sin llamar al modelo. Solo familias, niveles, estados y conteos salen al proveedor; no nombres ni citas. Token bearer en .env local; flujo exportado sin valores secretos. El resumen es dato, máximo 1000 caracteres, y se escapa al mostrarlo.
+- Se recuperó n8n 2.50.8 en .tools e importó el flujo en una copia de los datos de la semana 12. La base original permanece sin migrar. No se activaron horarios, correos, mensajería ni túneles.

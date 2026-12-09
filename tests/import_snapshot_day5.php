@@ -1,0 +1,5 @@
+<?php
+require __DIR__.'/../app/src/bootstrap.php';
+$c=app_config()['database'];$db=Database::connect($c);$name='preverix_test_dia5_import';$q=$db->prepare('SELECT SCHEMA_NAME FROM information_schema.SCHEMATA WHERE SCHEMA_NAME=?');$q->execute([$name]);if($q->fetchColumn())throw new RuntimeException('Base de prueba ya existe; se conserva.');$db->exec('CREATE DATABASE `'.$name.'` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci');$c['name']=$name;$db=Database::connect($c);
+$delimiter=';';$buffer='';foreach(file(__DIR__.'/../database/dia5_estado_demo.sql') as $line){if(preg_match('/^DELIMITER\s+(\S+)/',$line,$m)){$delimiter=$m[1];continue;}$buffer.=$line;$trim=rtrim($buffer);if(substr($trim,-strlen($delimiter))===$delimiter){$sql=substr($trim,0,-strlen($delimiter));if(trim($sql)!=='')$db->exec($sql);$buffer='';}}
+$tables=(int)$db->query('SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE()')->fetchColumn();echo 'Importación nueva OK: '.$tables.' tablas, '.(int)$db->query('SELECT COUNT(*) FROM r01_plan')->fetchColumn().' plan(es) aceptado(s).'.PHP_EOL;

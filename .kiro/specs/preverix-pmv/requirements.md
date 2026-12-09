@@ -441,3 +441,16 @@ Prevalece el contrato exacto del Documento 4 y `MotorVerifier::schema`. El extra
 1. Cuando se invoque buscar_cargos con familia/nivel/solo_sin_titular, el sistema debe devolver títulos original y traducido, estado y simulación, con límite declarado.
 2. Cuando se invoque ver_afirmaciones con código, el sistema debe devolver atributos, estado, vigencia, fuente y ambas fechas.
 3. Cuando se intente INSERT con la cuenta MCP, la base debe rechazarlo por permisos; la cuenta debe ser distinta de root y disponer solo de SELECT.
+
+
+## Día 5 — R-21 a R-25
+
+R-21, Auditor/mapa. Como investigador quiero revisar nueve celdas para saber qué falta. WHEN se audita THEN el código aplicará cinco estados, tareas y consultas D0; IF no hay vacíos THEN mostrará la frase literal sin declarar exhaustividad. DEMO nunca acredita cobertura real.
+
+R-22, Agente/MCP. Como usuario quiero consultas trazables. WHEN el agente recomienda THEN consultará las herramientas de lectura, citará AF-ID y separará pertinencia de confianza; IF se pide escribir o un correo no documentado THEN rechazará la escritura y no inventará contactos.
+
+R-23, Plan. Como usuario quiero revisar antes de guardar. WHEN se importa JSON THEN PHP rechazará pasos/citas/estados inválidos; WHEN se confirma aceptación con CSRF THEN guardará 5–8 acciones pendientes y no duplicará una aceptación repetida.
+
+R-24, Reporte. Como usuario quiero exportar un resumen. WHEN hay plan aceptado THEN reporte.php mostrará ficha, mapa, vacíos, plan, citas y advertencia en una página imprimible. El ejemplo automatizado se identifica como ensayo.
+
+R-25, Orquestación. Como usuario quiero informes fechados. WHEN se ejecuta manualmente n8n THEN consultará el auditor y, si hay vacíos, resumirá por IA sin cambiar estados; WHEN se recibe resumen válido de hasta 1000 caracteres THEN se guardará como dato. IF no hay vacíos THEN guardará la frase literal sin llamar al modelo.

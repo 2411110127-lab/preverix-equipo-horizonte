@@ -17,8 +17,8 @@ async def main():
         async with ClientSession(read,write) as session:
             await session.initialize()
             available=await session.list_tools()
-            assert {t.name for t in available.tools}=={'buscar_cargos','ver_afirmaciones'}
-            print('OK: protocolo MCP inicializa y expone exactamente dos herramientas.')
+            assert {t.name for t in available.tools}=={'buscar_cargos','ver_afirmaciones','ver_vacios','ver_expediente'}
+            print('OK: protocolo MCP inicializa y expone exactamente cuatro herramientas.')
             result=await session.call_tool('buscar_cargos',{'familia':'contratos','nivel':'','solo_sin_titular':True})
             assert not result.isError
             data=json.loads(next(c.text for c in result.content if c.type=='text'))
@@ -29,6 +29,18 @@ async def main():
             data=json.loads(next(c.text for c in result.content if c.type=='text'))
             assert data['afirmaciones'] and all('fuente' in a and 'fecha_consulta' in a for a in data['afirmaciones'])
             print('OK: ver_afirmaciones devuelve estado, vigencia, fuente y fechas.')
+            for name in ['ver_vacios','ver_expediente']:
+                result=await session.call_tool(name,{})
+                assert not result.isError
+                data=json.loads(next(c.text for c in result.content if c.type=='text'))
+                assert (len(data['detalle'])==9) if name=='ver_vacios' else ('canales' in data)
+                print('OK:',name,'consulta por MCP con SELECT.')
+                if name=='ver_expediente' and data['canales']:
+                    code=data['canales'][0]['codigo_afirmacion']
+                    r=await session.call_tool('ver_afirmaciones',{'codigo':code})
+                    a=json.loads(next(c.text for c in r.content if c.type=='text'))
+                    assert not r.isError and a['afirmaciones'][0]['codigo_afirmacion']==code
+                    print('OK: referencia AF-ID devuelve su evidencia concreta.')
     with server.connection() as db:
         with db.cursor() as c:
             c.execute('SELECT CURRENT_USER()');user=next(iter(c.fetchone().values()));assert not user.startswith('root@')

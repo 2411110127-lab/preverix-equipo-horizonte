@@ -206,3 +206,38 @@ Si Gemini agota cuota, Groq puede configurarse con `AI_PROVIDER=groq`, clave y m
 ### Estado real de aceptación
 
 Las pruebas deterministas con respuestas sintéticas y las llamadas MCP por protocolo pasaron. Adicionalmente, E1–E4 se verificaron con llamadas reales a Groq en una base aislada: A 5 altas, B 4, C 5 y repetición de A 0 altas/5 duplicadas. Faltan las evidencias visuales. E5 tiene consulta por SDK e INSERT denegado 1142; falta mostrar ambas herramientas desde chat de VS Code. Faltan también revisión/redacción propia del prompt por el estudiante y video de máximo **cuatro minutos** con E1–E5. No se declara terminado el Día 4 ni realizada una publicación en Padlet.
+
+
+## Día 5 — Ruta B, agentes y orquestación
+
+Código del auditor determinista, mapa de nueve celdas, cuatro herramientas MCP de lectura, validador/importador del plan R01, aceptación con CSRF, reporte imprimible y flujo manual n8n de cinco nodos. Los resultados y evidencias de esta instalación se mantienen locales por decisión del usuario; no se publican datos de la base ni transcripciones.
+
+### Preparación
+
+1. Usa la base del Día 4 y aplica database/migrations/005_agentes.sql. En la instalación local tests/setup_dia5.php aplica esa migración a la base indicada por MCP_DB_NAME y genera N8N_APP_TOKEN en .env, sin mostrarlo.
+2. Arranca MariaDB y luego iniciar-dia5.cmd. No inicies otro servidor si 8004 ya está ocupado.
+3. Para el ensayo A2 crea una base nueva una sola vez: `php tests/setup_dia4.php preverix_test_dia4_d5_a2`. Nunca reimportes sobre una base existente. ensayo_a2.php usa transacciones revertidas y etiquetas de simulación.
+4. Reinicia PREVERIX en MCP: List Servers de VS Code para cargar buscar_cargos, ver_afirmaciones, ver_vacios y ver_expediente. Revisa/adapta prompts/estratega_v3.md; es un borrador generado con IA y no se atribuye autoría humana inicial.
+
+### Recorrido
+
+Abre [auditor/mapa](http://127.0.0.1:8004/mapa.php), [ensayo A2](http://127.0.0.1:8004/ensayo_a2.php), [estratega](http://127.0.0.1:8004/estratega.php), [importar plan](http://127.0.0.1:8004/plan.php), [reporte](http://127.0.0.1:8004/reporte.php) e [informes](http://127.0.0.1:8004/informes.php).
+
+El agente consulta y propone; la persona revisa y acepta; PHP valida y escribe acciones pendientes. No se infiere autoridad de compra ni se declara recibida una RFQ. La auditoría real excluye DEMO como cobertura; el ensayo muestra cambios hipotéticos sin afirmar hechos reales. El reporte se imprime desde el navegador en A4.
+
+### n8n local
+
+Instala `npm install --prefix .tools/n8n n8n@2.50.8 --no-audit --no-fund`. El lanzador `python n8n/iniciar_n8n.py start` usa .tools/n8n-user como carpeta local, conserva .env fuera de Git e inicia solo en 127.0.0.1. En esta instalación se copió allí la base de la semana 12, conservando la original; en otra instalación prepara tu cuenta local.
+
+Importa con `python n8n/iniciar_n8n.py import:workflow --input=n8n/flujo_auditoria.json`. Flujo inactivo de cinco nodos: disparador manual, auditor HTTP, IF, resumen Groq mediante gateway PHP y persistencia HTTP. Solo salen familias, niveles, estados y conteos; no nombres ni fuentes. No hay correos, mensajes, horarios activados ni túneles. El token se resuelve por variable de entorno; el flujo exportado no lleva credenciales.
+
+### Verificación y artefactos locales
+
+- `php tests/day5_acceptance.php`: estados y validación del plan; genera un fixture sintético local.
+- `php tests/plan_example.php`: aceptación e idempotencia únicamente en base aislada.
+- `mcp/.venv/Scripts/python.exe tests/http_day5.py`: HTTP, CSRF, límites, escape y paridad PHP/MCP.
+- `mcp/.venv/Scripts/python.exe tests/mcp_acceptance.py`: cuatro herramientas y cuenta SELECT, INSERT denegado.
+- `tests/agent_live.py`: prueba real Groq + MCP solo con autorización para enviar el contexto de la base; no equivale al chat de VS Code. Sus resultados se guardan localmente y están ignorados por Git.
+- `tests/export_dia5.php`: snapshot local de tablas del proyecto; nunca incluye cuentas MySQL. El SQL se mantiene fuera del repositorio y solo se importa en una base nueva.
+
+El PDF, bitácora, pruebas del día, transcripciones y metadatos de aceptación están excluidos de Git a petición del usuario. El contrato técnico HTTP sí está en docs/api-dia5.md. La revisión propia del prompt, la demostración en VS Code y el video continuo de máximo cuatro minutos no se sustituyen por las pruebas automáticas.

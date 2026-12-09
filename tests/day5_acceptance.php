@@ -1,0 +1,14 @@
+<?php
+putenv('PREVERIX_DB_NAME=preverix_motor_dia4_v2');
+require __DIR__.'/../app/src/bootstrap.php';require __DIR__.'/../app/src/services/AuditorService.php';require __DIR__.'/../app/src/services/PlanService.php';
+function ok($b,$m){if(!$b)throw new RuntimeException($m);echo "OK: $m\n";}
+$db=app_database();$a=AuditorService::run($db);ok(count($a['detalle'])===9,'A1 nueve celdas');ok($a['resumen']['cobertura_total']===false,'Nunca declara cobertura total');
+foreach(['no_aplica'=>[false,[]],'sin_evidencia'=>[true,[]],'solo_sugerida'=>[true,[['estado'=>'pendiente_conflicto']]],'evidencia_parcial'=>[true,[['estado'=>'declarado_profesional']]],'con_evidencia_cliente'=>[true,[['estado'=>'confirmado_cliente']]]] as $state=>$args)ok(AuditorService::state(...$args)===$state,'Estado '.$state);
+$q=$db->query("SELECT a.id_afirmacion,e.etiqueta FROM afirmacion a JOIN fuente f ON f.id_fuente=a.id_fuente JOIN cat_estado_evidencia e ON e.id_estado_evidencia=a.id_estado_evidencia WHERE a.atributo='canal' AND f.tipo_fuente='oficial_cliente' AND a.es_historico=0 ORDER BY a.id_afirmacion DESC LIMIT 1");$c=$q->fetch();ok((bool)$c,'Canal contextual DEMO disponible');
+$p=['plan_r01'=>[],'vacios_que_limitan_el_plan'=>['Ensayo: matriz con vacíos; DEMO no acredita hechos.'],'advertencia'=>PlanService::WARNING];foreach(['Registro','Categoría','Interlocutor','Presentación','Evaluación','Solicitud de cotización'] as $i=>$h)$p['plan_r01'][]=['paso'=>$i+1,'accion'=>$h.': verificar requisitos mediante el canal documentado; ensayo simulado sin envío.','cargo_o_canal'=>'AF-'.$c['id_afirmacion'],'pertinencia'=>'media','confianza'=>$c['etiqueta'],'afirmaciones_citadas'=>['AF-'.$c['id_afirmacion']],'es_verificacion'=>true,'simulado'=>true];
+PlanService::validate($db,json_encode($p));ok(true,'Plan válido con seis hitos');
+$bad=$p;$bad['plan_r01'][0]['afirmaciones_citadas']=[];try{PlanService::validate($db,json_encode($bad));throw new LogicException('Aceptó sin citas');}catch(InvalidArgumentException $e){ok(true,'Rechaza falta de citas');}
+$bad=$p;$bad['plan_r01'][0]['confianza']='alta';try{PlanService::validate($db,json_encode($bad));throw new LogicException('Mezcló confianza');}catch(InvalidArgumentException $e){ok(true,'Rechaza pertinencia como confianza');}
+$bad=$p;$bad['plan_r01'][0]['simulado']=false;try{PlanService::validate($db,json_encode($bad));throw new LogicException('Ocultó DEMO');}catch(InvalidArgumentException $e){ok(true,'Rechaza ocultar Simulado');}
+$bad=$p;$bad['plan_r01'][0]['afirmaciones_citadas']=['AF-999999'];try{PlanService::validate($db,json_encode($bad));throw new LogicException('Aceptó cita falsa');}catch(InvalidArgumentException $e){ok(true,'Rechaza referencia inexistente');}
+file_put_contents(__DIR__.'/fixtures/plan_dia5_sintetico.json',json_encode($p,JSON_UNESCAPED_UNICODE|JSON_PRETTY_PRINT));echo 'Plan de prueba guardado como sintético, no respuesta real del agente.\n';

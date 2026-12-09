@@ -1,0 +1,2 @@
+<?php
+require __DIR__.'/../../src/api_day5.php';require __DIR__.'/../../src/services/AuditorService.php';api_auth();if($_SERVER['REQUEST_METHOD']!=='GET')api_error(405,'Usa GET.');try{$a=AuditorService::run(app_database());foreach(['detalle','vacios'] as $group)foreach($a[$group] as &$row)unset($row['lista_cargos']);unset($row);echo json_encode($a,JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR);}catch(Throwable $e){api_error(503,'Auditor no disponible.');}

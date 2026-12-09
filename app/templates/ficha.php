@@ -21,7 +21,7 @@ declare(strict_types=1);
         <a class="nav-item" href="directorio.php">P3 · Detalle <small>Desde P2</small></a>
         <a class="nav-item" href="afirmacion.php">P4 · Afirmaciones</a>
         <a class="nav-item" href="extraer.php">D4 · Motor IA</a>
-    </nav>
+    <a class="nav-item" href="mapa.php">Auditor y mapa</a><a class="nav-item" href="plan.php">Plan R01</a></nav>
 </header>
 
 <main class="page-shell">

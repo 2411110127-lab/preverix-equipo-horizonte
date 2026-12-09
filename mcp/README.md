@@ -1,6 +1,6 @@
 # MCP PREVERIX de solo lectura
 
-Servidor Python stdio, SDK oficial MCP 1.30.0. Dos herramientas: `buscar_cargos(familia, nivel, solo_sin_titular)` y `ver_afirmaciones(codigo)`. Máximo 100 resultados; `hay_mas` indica truncamiento. No acepta SQL libre.
+Servidor Python stdio, SDK oficial MCP 1.30.0. Cuatro herramientas: `buscar_cargos(familia, nivel, solo_sin_titular)`, `ver_afirmaciones(codigo)`, `ver_vacios()` y `ver_expediente()`. Máximo 100 resultados; `hay_mas` indica truncamiento. No acepta SQL libre.
 
 ## Preparación
 
@@ -28,3 +28,8 @@ Pregunta en el chat de agente: «Usa buscar_cargos para mostrar cargos de contra
 Inicializa el protocolo, enumera herramientas, las invoca y comprueba un INSERT rechazado con error 1142 usando la misma cuenta restringida. Ese intento no inserta datos. Una operación SQL escrita en un chat no demuestra por sí sola los permisos: la comprobación usa la conexión de esa cuenta.
 
 Referencia: [SDK oficial MCP](https://github.com/modelcontextprotocol/python-sdk) y [configuración de VS Code](https://code.visualstudio.com/docs/agent-customization/mcp-servers).
+
+
+## Actualización Día 5
+
+Ahora hay cuatro herramientas: buscar_cargos, ver_afirmaciones, ver_vacios y ver_expediente. Reinicia el servidor para recargarlas. La cuenta y las cuatro herramientas siguen siendo exclusivamente SELECT. Las llamadas desde chat del Día 4 ya fueron aportadas en capturas; las del Día 5 deben mostrar también las herramientas nuevas. AF-ID identifica las afirmaciones citables en el plan.

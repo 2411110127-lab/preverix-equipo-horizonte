@@ -362,3 +362,16 @@ La identidad del sujeto debe validarse por tipo e ID contra entidad existente en
 - T-029: inyección del Texto C rechazada en prueba determinista; E3 con salida de modelo real y video pendientes.
 - T-025: n8n no requerido para la llamada directa del Día 4, queda pospuesto a orquestación del Día 5.
 - Auditor, estratega, reporte y grabaciones no ejecutados por este avance.
+
+
+## Día 5 — implementación y aceptación
+- [x] D5-01 Auditor PHP, cinco estados, nueve celdas y consultas D0.
+- [x] D5-02 Mapa, vista DEMO y A2 con inserciones temporales en base aislada.
+- [x] D5-03 Cuatro herramientas MCP, paridad del auditor y permiso SELECT.
+- [x] D5-04 Importación/validación/aceptación del plan y acciones pendientes; pruebas sintéticas e idempotencia.
+- [x] D5-05 Reporte imprimible y PDF de ejemplo de una página, rotulado como ensayo.
+- [x] D5-06 Cinco nodos n8n exportados y ejecución CLI real exitosa; informe almacenado y validado.
+- [x] D5-07 Respuestas reales A3–A5 y validación; revisión propia del prompt aún pendiente.
+- [x] D5-08 Aceptación expresa del plan y PDF definitivo.
+- [ ] D5-08b Revisión/adaptación propia del prompt y demostración desde chat VS Code.
+- [ ] D5-09 Video continuo <=4 minutos y publicación con enlace de repositorio.

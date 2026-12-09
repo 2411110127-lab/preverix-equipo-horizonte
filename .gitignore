@@ -42,3 +42,19 @@ desktop.ini
 /mcp/.venv/
 /mcp/*.local.json
 __pycache__/
+
+# Dependencias y artefactos internos Día 5
+/.tools/
+/tmp/
+
+# Día 5: evidencias locales excluidas por decisión del usuario
+/database/dia5_estado_demo.sql
+/docs/agente-*.json
+/docs/plan-r01*.json
+/docs/reporte-r01.pdf
+/docs/ejecucion-n8n-dia5.json
+/docs/informe-n8n-dia5.json
+/docs/pruebas-dia5.md
+/docs/bitacora-dia5.md
+/docs/guion-dia5.md
+/tests/fixtures/plan_dia5_sintetico.json
