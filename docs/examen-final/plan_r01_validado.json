@@ -1,0 +1,88 @@
+{
+  "plan_r01": [
+    {
+      "paso": 1,
+      "accion": "Registro: verificar el portal de proveedores documentado",
+      "cargo_o_canal": "AF-36",
+      "pertinencia": "alta",
+      "confianza": "Confirmado por el cliente",
+      "afirmaciones_citadas": [
+        "AF-36"
+      ],
+      "es_verificacion": true,
+      "simulado": true
+    },
+    {
+      "paso": 2,
+      "accion": "Categoría: investigar la categoría de compra de FRP/PRFV en la empresa",
+      "cargo_o_canal": "AF-36",
+      "pertinencia": "media",
+      "confianza": "Confirmado por el cliente",
+      "afirmaciones_citadas": [
+        "AF-36"
+      ],
+      "es_verificacion": true,
+      "simulado": true
+    },
+    {
+      "paso": 3,
+      "accion": "Interlocutor: investigar quién es el responsable de mantenimiento o compras para FRP",
+      "cargo_o_canal": "AF-36",
+      "pertinencia": "media",
+      "confianza": "Confirmado por el cliente",
+      "afirmaciones_citadas": [
+        "AF-36"
+      ],
+      "es_verificacion": true,
+      "simulado": true
+    },
+    {
+      "paso": 4,
+      "accion": "Presentación: verificar la posibilidad de presentar la oferta de rejillas, plataformas y tuberías FRP/PRFV",
+      "cargo_o_canal": "AF-36",
+      "pertinencia": "media",
+      "confianza": "Confirmado por el cliente",
+      "afirmaciones_citadas": [
+        "AF-36"
+      ],
+      "es_verificacion": true,
+      "simulado": true
+    },
+    {
+      "paso": 5,
+      "accion": "Evaluación: investigar los criterios de evaluación que la empresa aplicará a proveedores de FRP",
+      "cargo_o_canal": "AF-36",
+      "pertinencia": "baja",
+      "confianza": "Confirmado por el cliente",
+      "afirmaciones_citadas": [
+        "AF-36"
+      ],
+      "es_verificacion": true,
+      "simulado": true
+    },
+    {
+      "paso": 6,
+      "accion": "Solicitud de cotización: verificar los requisitos para recibir la primera RFQ oficial",
+      "cargo_o_canal": "AF-36",
+      "pertinencia": "alta",
+      "confianza": "Confirmado por el cliente",
+      "afirmaciones_citadas": [
+        "AF-36"
+      ],
+      "es_verificacion": true,
+      "simulado": true
+    }
+  ],
+  "vacios_que_limitan_el_plan": [
+    "compras_bienes / gerencia: sin evidencia real",
+    "compras_bienes / jefatura_superintendencia: sin evidencia real",
+    "compras_bienes / profesional: sin evidencia real",
+    "contratos / gerencia: sin evidencia real",
+    "contratos / jefatura_superintendencia: sin evidencia real",
+    "contratos / profesional: sin evidencia real",
+    "materiales_almacenes / gerencia: sin evidencia real",
+    "materiales_almacenes / jefatura_superintendencia: sin evidencia real",
+    "materiales_almacenes / profesional: sin evidencia real"
+  ],
+  "advertencia": "El plan no garantiza una solicitud de cotización."
+}

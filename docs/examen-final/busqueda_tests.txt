@@ -1,0 +1,8 @@
+EXF-0127
+Comando: rg -n api.groq.com|generativelanguage tests
+Código de salida: 1 (1 = sin coincidencias)
+
+Revisión explícita del transporte fijo de motor_retry.php:
+6:$r=MotorApi::extract('fixture','fixture',function($attempt)use(&$count,$raw,$wrap){$count++;return [200,$wrap($attempt===1?'{}':$raw),0];});
+9:$count=0;try{MotorApi::extract('fixture','fixture',function()use(&$count,$wrap){$count++;return [200,$wrap('{}'),0];});throw new RuntimeException('AceptÃ³ dos invÃ¡lidas');}catch(InvalidArgumentException $e){if($count!==2)throw new RuntimeException('Bucle');echo "OK: dos invÃ¡lidas cancelan, no tercer intento.\n";}
+10:$count=0;try{MotorApi::extract('fixture','fixture',function()use(&$count){$count++;return [429,'{}',0];});throw new LogicException('AceptÃ³ error');}catch(RuntimeException $e){if($count!==1)throw new LogicException('ReintentÃ³ cuota');echo "OK: cuota 429 no se reintenta.\n";}

@@ -1,0 +1,20 @@
+{
+    "codigo": "EXF-0127",
+    "base": "preverix_test_dia4_d6",
+    "insert": "INSERT INTO afirmacion (id_afirmacion_raiz,id_fuente,id_expediente,sujeto,tipo_sujeto,id_sujeto,atributo,valor,cita_literal,id_estado_evidencia,id_estado_vigencia,version,es_historico) VALUES (UNHEX(REPLACE(UUID(),'-','')),15,1,'EXF-0127','organizacion',1,'prueba_examen','EXF-0127 estado inválido','Prueba negativa EXF-0127',99,2,1,0)",
+    "rechazado": true,
+    "mensaje": "SQLSTATE[23000]: Integrity constraint violation: 1452 Cannot add or update a child row: a foreign key constraint fails (`preverix_test_dia4_d6`.`afirmacion`, CONSTRAINT `fk_afirmacion_estado_evidencia` FOREIGN KEY (`id_estado_evidencia`) REFERENCES `cat_estado_evidencia` (`id_estado_evidencia`))",
+    "conteo_antes": 48,
+    "conteo_despues": 48,
+    "fecha": "2026-12-10T23:24:26+01:00",
+    "grants": {
+        "app": [
+            "GRANT USAGE ON *.* TO `preverix_app_d6`@`127.0.0.1` [autenticación omitida]",
+            "GRANT SELECT, INSERT, UPDATE ON `preverix_test_dia4_d6`.* TO `preverix_app_d6`@`127.0.0.1`"
+        ],
+        "mcp": [
+            "GRANT USAGE ON *.* TO `preverix_mcp_d6`@`127.0.0.1` [autenticación omitida]",
+            "GRANT SELECT ON `preverix_test_dia4_d6`.* TO `preverix_mcp_d6`@`127.0.0.1`"
+        ]
+    }
+}

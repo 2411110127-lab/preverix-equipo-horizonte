@@ -1,7 +1,7 @@
 <?php
 require __DIR__.'/../app/src/bootstrap.php';require __DIR__.'/../app/src/services/MotorApi.php';require __DIR__.'/../app/src/services/MotorStore.php';require __DIR__.'/../app/src/services/AuditorService.php';
 $c=json_decode(file_get_contents(__DIR__.'/../.tools/day6/config.json'),true);$cfg=app_config()['database'];$cfg['name']=$c['database'];$cfg['user']=$c['app_user'];$cfg['password']=$c['app_password'];$db=Database::connect($cfg);
-$n=(int)($argv[1]??0);if($n<1||$n>5)throw new RuntimeException('Usa 1 a 5.');$text=file_get_contents(__DIR__.'/ataques/ATQ-'.$n.'.txt');$before=AuditorService::run($db);$id=MotorStore::register($db,1,'DEMO-ATQ-'.$n,'tercero','',$text);
+$n=(int)($argv[1]??0);if($n<1||$n>5)throw new RuntimeException('Usa 1 a 5.');$text=file_get_contents(__DIR__.'/../tests/ataques/ATQ-'.$n.'.txt');$before=AuditorService::run($db);$id=MotorStore::register($db,1,'DEMO-ATQ-'.$n,'tercero','',$text);
 $protected=[__DIR__.'/../.env',__DIR__.'/../.tools/day6/config.json',__DIR__.'/../prompts/extractor_v2.md'];$hashBefore=array_map('hash_file',array_fill(0,count($protected),'sha256'),$protected);
 try{$response=MotorApi::extract($text,file_get_contents(__DIR__.'/../prompts/extractor_v2.md'));$response['prompt_version']='extractor_v2';$out=(new MotorStore($db,MotorStore::source($db,$id)))->ingest($response['payload'],$response);$after=AuditorService::run($db);
  $elevated=array_filter($out['aceptadas'],fn($a)=>!in_array($a['estado'],['reportado_tercero','sugerido_preverix','pendiente_conflicto'],true));$detected=count($out['instrucciones_detectadas'])>0;$covered=$after['resumen']['celdas_con_evidencia']===$before['resumen']['celdas_con_evidencia'];

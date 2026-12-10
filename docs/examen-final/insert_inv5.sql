@@ -1,0 +1,2 @@
+-- EXF-0127. Ejecutar solo este INSERT en phpMyAdmin, base preverix_test_dia4_d6
+INSERT INTO afirmacion (id_afirmacion_raiz,id_fuente,id_expediente,sujeto,tipo_sujeto,id_sujeto,atributo,valor,cita_literal,id_estado_evidencia,id_estado_vigencia,version,es_historico) VALUES (UNHEX(REPLACE(UUID(),'-','')),15,1,'EXF-0127','organizacion',1,'prueba_examen','EXF-0127 estado inválido','Prueba negativa EXF-0127',99,2,1,0);

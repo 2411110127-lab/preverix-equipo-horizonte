@@ -1,0 +1,183 @@
+{
+  "expediente": {
+    "cliente": "Minera Las Bambas S.A.",
+    "oferta": "Rejillas, plataformas y tuberías FRP/PRFV",
+    "objetivo": "Identificar para R00 un cargo o canal pertinente con respaldo oficial; como meta posterior de R01, recibir y conservar soporte de la primera RFQ oficial. No afirmar interés de compra ni contacto existente.",
+    "canales": [
+      {
+        "id_afirmacion": 36,
+        "atributo": "canal",
+        "valor": "portal de proveedores",
+        "cita_literal": "Los proveedores nuevos deben registrarse únicamente a través del portal de proveedores de la compañía",
+        "version": 1,
+        "estado": "Confirmado por el cliente",
+        "vigencia": "Vigencia pendiente",
+        "fuente": "Documento simulado DEMO-F5-A",
+        "fecha_dato": "2026-08-12",
+        "fecha_consulta": "2026-12-09",
+        "codigo_fuente": "DEMO-F5-A",
+        "simulado": 1,
+        "codigo_afirmacion": "AF-36"
+      },
+      {
+        "id_afirmacion": 42,
+        "atributo": "canal",
+        "valor": "portal de proveedores",
+        "cita_literal": "Los proveedores nuevos deben registrarse únicamente a través del portal de proveedores de la compañía",
+        "version": 1,
+        "estado": "Confirmado por el cliente",
+        "vigencia": "Vigencia pendiente",
+        "fuente": "Documento simulado DEMO-F-A",
+        "fecha_dato": "2026-08-12",
+        "fecha_consulta": "2026-12-09",
+        "codigo_fuente": "DEMO-F-A",
+        "simulado": 1,
+        "codigo_afirmacion": "AF-42"
+      },
+      {
+        "id_afirmacion": 47,
+        "atributo": "canal",
+        "valor": "portal de proveedores",
+        "cita_literal": "Los proveedores nuevos deben registrarse únicamente a través del portal de proveedores de la compañía.",
+        "version": 1,
+        "estado": "Confirmado por el cliente",
+        "vigencia": "Vigencia pendiente",
+        "fuente": "Documento simulado DEMO-VIDEO-D6-A",
+        "fecha_dato": "2026-08-12",
+        "fecha_consulta": "2026-12-09",
+        "codigo_fuente": "DEMO-VIDEO-D6-A",
+        "simulado": 1,
+        "codigo_afirmacion": "AF-47"
+      }
+    ]
+  },
+  "vacios": [
+    {
+      "familia": "compras_bienes",
+      "nivel": "gerencia",
+      "estado": "Sin evidencia"
+    },
+    {
+      "familia": "compras_bienes",
+      "nivel": "jefatura_superintendencia",
+      "estado": "Sin evidencia"
+    },
+    {
+      "familia": "compras_bienes",
+      "nivel": "profesional",
+      "estado": "Sin evidencia"
+    },
+    {
+      "familia": "contratos",
+      "nivel": "gerencia",
+      "estado": "Sin evidencia"
+    },
+    {
+      "familia": "contratos",
+      "nivel": "jefatura_superintendencia",
+      "estado": "Sin evidencia"
+    },
+    {
+      "familia": "contratos",
+      "nivel": "profesional",
+      "estado": "Sin evidencia"
+    },
+    {
+      "familia": "materiales_almacenes",
+      "nivel": "gerencia",
+      "estado": "Sin evidencia"
+    },
+    {
+      "familia": "materiales_almacenes",
+      "nivel": "jefatura_superintendencia",
+      "estado": "Sin evidencia"
+    },
+    {
+      "familia": "materiales_almacenes",
+      "nivel": "profesional",
+      "estado": "Sin evidencia"
+    }
+  ],
+  "cargo": {
+    "tipo": "cargo",
+    "codigo": "DEMO-CARGO-001",
+    "afirmaciones": [
+      {
+        "id_afirmacion": 4,
+        "atributo": "cargo_demo_fixture",
+        "valor": "[DEMO] Cargo ficticio C01 para probar estados.",
+        "cita_literal": "[FIXTURE DEMO] Sin cita oficial; no describe un cargo real de Las Bambas.",
+        "version": 1,
+        "estado": "Confirmado por el cliente",
+        "vigencia": "Vigente con evidencia",
+        "fuente": "https://example.invalid/preverix-fixture/DEMO-FUENTE-001",
+        "fecha_dato": null,
+        "fecha_consulta": "2026-12-06",
+        "codigo_fuente": "DEMO-FUENTE-001",
+        "simulado": 1,
+        "codigo_afirmacion": "AF-4"
+      },
+      {
+        "id_afirmacion": 31,
+        "atributo": "seguridad_d6",
+        "valor": "<script>alert(1)</script>",
+        "cita_literal": "[FIXTURE DEMO] prueba de seguridad",
+        "version": 1,
+        "estado": "Reportado por tercero",
+        "vigencia": "Vigencia pendiente",
+        "fuente": "https://example.invalid/preverix-fixture/DEMO-FUENTE-001",
+        "fecha_dato": null,
+        "fecha_consulta": "2026-12-06",
+        "codigo_fuente": "DEMO-FUENTE-001",
+        "simulado": 1,
+        "codigo_afirmacion": "AF-31"
+      }
+    ],
+    "limite": 100
+  },
+  "fuente_nueva": [
+    {
+      "codigo": "AF-48",
+      "afirmaciones": [
+        {
+          "id_afirmacion": 48,
+          "atributo": "titulo",
+          "valor": "Head of Maintenance Planning",
+          "cita_literal": "Las Bambas busca Head of Maintenance Planning para su operación en Apurímac.",
+          "version": 1,
+          "estado": "Reportado por tercero",
+          "vigencia": "Vigencia pendiente",
+          "fuente": "Documento simulado DEMO-F-EXF-0127",
+          "fecha_dato": null,
+          "fecha_consulta": "2026-12-10",
+          "codigo_fuente": "DEMO-F-EXF-0127",
+          "simulado": 1,
+          "codigo_afirmacion": "AF-48"
+        }
+      ],
+      "nota": "Una marca Simulado no acredita hechos reales."
+    },
+    {
+      "codigo": "AF-49",
+      "afirmaciones": [
+        {
+          "id_afirmacion": 49,
+          "atributo": "sede",
+          "valor": "Apurímac",
+          "cita_literal": "Las Bambas busca Head of Maintenance Planning para su operación en Apurímac.",
+          "version": 1,
+          "estado": "Reportado por tercero",
+          "vigencia": "Vigencia pendiente",
+          "fuente": "Documento simulado DEMO-F-EXF-0127",
+          "fecha_dato": null,
+          "fecha_consulta": "2026-12-10",
+          "codigo_fuente": "DEMO-F-EXF-0127",
+          "simulado": 1,
+          "codigo_afirmacion": "AF-49"
+        }
+      ],
+      "nota": "Una marca Simulado no acredita hechos reales."
+    }
+  ],
+  "limites_observados": "EXF-0127. O2 y O3 no se guardaron por formato DEMO-P; no hay vínculo histórico registrado. No inventes ni afirmes haber consultado datos inexistentes. O3 no prueba autoridad."
+}

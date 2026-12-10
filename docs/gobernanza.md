@@ -30,3 +30,7 @@ La IA propone afirmaciones, recomendaciones y resúmenes. PHP decide el esquema 
 
 No hay búsqueda exhaustiva, verificación automática de actualidad ni garantía de contactos, RFQ o ventas. El modelo puede fallar y el detector no cubre toda inyección. La demostración depende de la computadora y del túnel. No existe un procedimiento completo de derechos del titular ni una evaluación integral para datos reales. Algunos requisitos del D0 permanecen parciales y se detallan en el acta. El responsable debe conocer y explicar estos límites durante la demostración.
 
+
+## Control verificado en EXF-0127
+
+VR-9 impide que un correo o celular presente en el valor o cita llegue a una afirmación del extractor. VR-8 registra el descarte. La fuente original y los descartes pueden conservar el texto de entrada: solo se admiten datos ficticios en esta demostración. No se afirma eliminación del texto bruto ni cumplimiento integral para datos reales. Las pruebas unitarias están separadas de los ejecutores con API.

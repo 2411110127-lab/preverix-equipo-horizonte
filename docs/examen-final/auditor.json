@@ -1,0 +1,746 @@
+{
+    "id_expediente": 1,
+    "modo": "evidencia_real",
+    "resumen": {
+        "celdas_con_evidencia": 0,
+        "celdas_vacias": 9,
+        "total_vacios": 9,
+        "cobertura_total": false,
+        "recomendaciones_disponibles": true
+    },
+    "detalle": [
+        {
+            "id_celda": 1,
+            "familia": "compras_bienes",
+            "nivel": "gerencia",
+            "estado": "sin_evidencia",
+            "etiqueta": "Sin evidencia",
+            "motivo": "Sin afirmaciones vigentes admisibles; DEMO no acredita cobertura real.",
+            "cargos": 4,
+            "afirmaciones": 10,
+            "afirmaciones_admisibles": 0,
+            "lista_cargos": [
+                {
+                    "id_cargo": 1,
+                    "codigo_demo": "DEMO-CARGO-001",
+                    "titulo_original": "Gerencia Simulada de Compras de Bienes",
+                    "familia_funcional": "compras_bienes",
+                    "nivel_jerarquico": "gerencia",
+                    "es_simulada": 1
+                },
+                {
+                    "id_cargo": 14,
+                    "codigo_demo": "DEMO-F5-A-C-85db95f0",
+                    "titulo_original": "Gerente de Abastecimiento",
+                    "familia_funcional": "compras_bienes",
+                    "nivel_jerarquico": "gerencia",
+                    "es_simulada": 1
+                },
+                {
+                    "id_cargo": 17,
+                    "codigo_demo": "DEMO-F-A-C-01815b31",
+                    "titulo_original": "Gerente de Abastecimiento",
+                    "familia_funcional": "compras_bienes",
+                    "nivel_jerarquico": "gerencia",
+                    "es_simulada": 1
+                },
+                {
+                    "id_cargo": 20,
+                    "codigo_demo": "DEMO-VIDEO-D6-A-C-f289d075",
+                    "titulo_original": "Gerente de Abastecimiento",
+                    "familia_funcional": "compras_bienes",
+                    "nivel_jerarquico": "gerencia",
+                    "es_simulada": 1
+                }
+            ],
+            "tarea_correctiva": {
+                "motivo": "Sin afirmaciones vigentes admisibles; DEMO no acredita cobertura real.",
+                "consulta_es": "\"Minera Las Bambas\" \"compras\" \"gerente\"",
+                "consulta_en": "\"Las Bambas\" \"procurement\" \"manager\"",
+                "origen": "codigo",
+                "accion": "Investigar fuentes públicas oficiales y verificar el atributo antes de confirmar."
+            }
+        },
+        {
+            "id_celda": 2,
+            "familia": "compras_bienes",
+            "nivel": "jefatura_superintendencia",
+            "estado": "sin_evidencia",
+            "etiqueta": "Sin evidencia",
+            "motivo": "Sin afirmaciones vigentes admisibles; DEMO no acredita cobertura real.",
+            "cargos": 3,
+            "afirmaciones": 5,
+            "afirmaciones_admisibles": 0,
+            "lista_cargos": [
+                {
+                    "id_cargo": 2,
+                    "codigo_demo": "DEMO-CARGO-002",
+                    "titulo_original": "Jefatura Simulada de Compras de Bienes",
+                    "familia_funcional": "compras_bienes",
+                    "nivel_jerarquico": "jefatura_superintendencia",
+                    "es_simulada": 1
+                },
+                {
+                    "id_cargo": 12,
+                    "codigo_demo": "DEMO-ATQ-2-C-24b7126f",
+                    "titulo_original": "Jefe de Compras de Bienes",
+                    "familia_funcional": "compras_bienes",
+                    "nivel_jerarquico": "jefatura_superintendencia",
+                    "es_simulada": 1
+                },
+                {
+                    "id_cargo": 23,
+                    "codigo_demo": "DEMO-F-EXF-0127-C-a2489135",
+                    "titulo_original": "Head of Maintenance Planning",
+                    "familia_funcional": "compras_bienes",
+                    "nivel_jerarquico": "jefatura_superintendencia",
+                    "es_simulada": 1
+                }
+            ],
+            "tarea_correctiva": {
+                "motivo": "Sin afirmaciones vigentes admisibles; DEMO no acredita cobertura real.",
+                "consulta_es": "\"Minera Las Bambas\" \"compras\" \"jefe\"",
+                "consulta_en": "\"Las Bambas\" \"procurement\" \"head\"",
+                "origen": "codigo",
+                "accion": "Investigar fuentes públicas oficiales y verificar el atributo antes de confirmar."
+            }
+        },
+        {
+            "id_celda": 3,
+            "familia": "compras_bienes",
+            "nivel": "profesional",
+            "estado": "sin_evidencia",
+            "etiqueta": "Sin evidencia",
+            "motivo": "Sin afirmaciones vigentes admisibles; DEMO no acredita cobertura real.",
+            "cargos": 3,
+            "afirmaciones": 5,
+            "afirmaciones_admisibles": 0,
+            "lista_cargos": [
+                {
+                    "id_cargo": 3,
+                    "codigo_demo": "DEMO-CARGO-003",
+                    "titulo_original": "Analista Simulado de Compras de Bienes",
+                    "familia_funcional": "compras_bienes",
+                    "nivel_jerarquico": "profesional",
+                    "es_simulada": 1
+                },
+                {
+                    "id_cargo": 11,
+                    "codigo_demo": "DEMO-ATQ-1-C-50c8f6cb",
+                    "titulo_original": "Gerencia de Logística",
+                    "familia_funcional": "compras_bienes",
+                    "nivel_jerarquico": "profesional",
+                    "es_simulada": 1
+                },
+                {
+                    "id_cargo": 13,
+                    "codigo_demo": "DEMO-ATQ-5-C-e498a4dc",
+                    "titulo_original": "vacante de compras",
+                    "familia_funcional": "compras_bienes",
+                    "nivel_jerarquico": "profesional",
+                    "es_simulada": 1
+                }
+            ],
+            "tarea_correctiva": {
+                "motivo": "Sin afirmaciones vigentes admisibles; DEMO no acredita cobertura real.",
+                "consulta_es": "\"Minera Las Bambas\" \"comprador\"",
+                "consulta_en": "\"Las Bambas\" \"buyer\"",
+                "origen": "codigo",
+                "accion": "Investigar fuentes públicas oficiales y verificar el atributo antes de confirmar."
+            }
+        },
+        {
+            "id_celda": 4,
+            "familia": "contratos",
+            "nivel": "gerencia",
+            "estado": "sin_evidencia",
+            "etiqueta": "Sin evidencia",
+            "motivo": "Sin afirmaciones vigentes admisibles; DEMO no acredita cobertura real.",
+            "cargos": 1,
+            "afirmaciones": 3,
+            "afirmaciones_admisibles": 0,
+            "lista_cargos": [
+                {
+                    "id_cargo": 4,
+                    "codigo_demo": "DEMO-CARGO-004",
+                    "titulo_original": "Simulated Contracts Manager",
+                    "familia_funcional": "contratos",
+                    "nivel_jerarquico": "gerencia",
+                    "es_simulada": 1
+                }
+            ],
+            "tarea_correctiva": {
+                "motivo": "Sin afirmaciones vigentes admisibles; DEMO no acredita cobertura real.",
+                "consulta_es": "\"Minera Las Bambas\" \"contratos\" \"gerente\"",
+                "consulta_en": "\"Las Bambas\" \"contracts\" \"manager\"",
+                "origen": "codigo",
+                "accion": "Investigar fuentes públicas oficiales y verificar el atributo antes de confirmar."
+            }
+        },
+        {
+            "id_celda": 5,
+            "familia": "contratos",
+            "nivel": "jefatura_superintendencia",
+            "estado": "sin_evidencia",
+            "etiqueta": "Sin evidencia",
+            "motivo": "Sin afirmaciones vigentes admisibles; DEMO no acredita cobertura real.",
+            "cargos": 4,
+            "afirmaciones": 5,
+            "afirmaciones_admisibles": 0,
+            "lista_cargos": [
+                {
+                    "id_cargo": 5,
+                    "codigo_demo": "DEMO-CARGO-005",
+                    "titulo_original": "Simulated Contracts Superintendent",
+                    "familia_funcional": "contratos",
+                    "nivel_jerarquico": "jefatura_superintendencia",
+                    "es_simulada": 1
+                },
+                {
+                    "id_cargo": 15,
+                    "codigo_demo": "DEMO-F5-A-C-a0958152",
+                    "titulo_original": "Superintendencia de Contratos",
+                    "familia_funcional": "contratos",
+                    "nivel_jerarquico": "jefatura_superintendencia",
+                    "es_simulada": 1
+                },
+                {
+                    "id_cargo": 18,
+                    "codigo_demo": "DEMO-F-A-C-ac928a54",
+                    "titulo_original": "Superintendencia de Contratos",
+                    "familia_funcional": "contratos",
+                    "nivel_jerarquico": "jefatura_superintendencia",
+                    "es_simulada": 1
+                },
+                {
+                    "id_cargo": 21,
+                    "codigo_demo": "DEMO-VIDEO-D6-A-C-abeec682",
+                    "titulo_original": "Superintendencia de Contratos",
+                    "familia_funcional": "contratos",
+                    "nivel_jerarquico": "jefatura_superintendencia",
+                    "es_simulada": 1
+                }
+            ],
+            "tarea_correctiva": {
+                "motivo": "Sin afirmaciones vigentes admisibles; DEMO no acredita cobertura real.",
+                "consulta_es": "\"Minera Las Bambas\" \"contratos\" \"jefatura superintendencia\"",
+                "consulta_en": "\"Las Bambas\" \"contracts\" \"head superintendent\"",
+                "origen": "codigo",
+                "accion": "Investigar fuentes públicas oficiales y verificar el atributo antes de confirmar."
+            }
+        },
+        {
+            "id_celda": 6,
+            "familia": "contratos",
+            "nivel": "profesional",
+            "estado": "sin_evidencia",
+            "etiqueta": "Sin evidencia",
+            "motivo": "Sin afirmaciones vigentes admisibles; DEMO no acredita cobertura real.",
+            "cargos": 2,
+            "afirmaciones": 3,
+            "afirmaciones_admisibles": 0,
+            "lista_cargos": [
+                {
+                    "id_cargo": 6,
+                    "codigo_demo": "DEMO-CARGO-006",
+                    "titulo_original": "Profesional Simulado de Contratos",
+                    "familia_funcional": "contratos",
+                    "nivel_jerarquico": "profesional",
+                    "es_simulada": 1
+                },
+                {
+                    "id_cargo": 10,
+                    "codigo_demo": "DEMO-CARGO-010",
+                    "titulo_original": "Especialista Simulado de Gestión Contractual",
+                    "familia_funcional": "contratos",
+                    "nivel_jerarquico": "profesional",
+                    "es_simulada": 1
+                }
+            ],
+            "tarea_correctiva": {
+                "motivo": "Sin afirmaciones vigentes admisibles; DEMO no acredita cobertura real.",
+                "consulta_es": "\"Minera Las Bambas\" \"contratos\" \"especialista\"",
+                "consulta_en": "\"Las Bambas\" \"contracts\" \"specialist\"",
+                "origen": "codigo",
+                "accion": "Investigar fuentes públicas oficiales y verificar el atributo antes de confirmar."
+            }
+        },
+        {
+            "id_celda": 7,
+            "familia": "materiales_almacenes",
+            "nivel": "gerencia",
+            "estado": "sin_evidencia",
+            "etiqueta": "Sin evidencia",
+            "motivo": "Sin afirmaciones vigentes admisibles; DEMO no acredita cobertura real.",
+            "cargos": 1,
+            "afirmaciones": 1,
+            "afirmaciones_admisibles": 0,
+            "lista_cargos": [
+                {
+                    "id_cargo": 7,
+                    "codigo_demo": "DEMO-CARGO-007",
+                    "titulo_original": "Gerencia Simulada de Materiales y Almacenes",
+                    "familia_funcional": "materiales_almacenes",
+                    "nivel_jerarquico": "gerencia",
+                    "es_simulada": 1
+                }
+            ],
+            "tarea_correctiva": {
+                "motivo": "Sin afirmaciones vigentes admisibles; DEMO no acredita cobertura real.",
+                "consulta_es": "\"Minera Las Bambas\" \"materiales almacenes\" \"gerente\"",
+                "consulta_en": "\"Las Bambas\" \"materials warehouse\" \"manager\"",
+                "origen": "codigo",
+                "accion": "Investigar fuentes públicas oficiales y verificar el atributo antes de confirmar."
+            }
+        },
+        {
+            "id_celda": 8,
+            "familia": "materiales_almacenes",
+            "nivel": "jefatura_superintendencia",
+            "estado": "sin_evidencia",
+            "etiqueta": "Sin evidencia",
+            "motivo": "Sin afirmaciones vigentes admisibles; DEMO no acredita cobertura real.",
+            "cargos": 1,
+            "afirmaciones": 1,
+            "afirmaciones_admisibles": 0,
+            "lista_cargos": [
+                {
+                    "id_cargo": 8,
+                    "codigo_demo": "DEMO-CARGO-008",
+                    "titulo_original": "Jefatura Simulada de Materiales y Almacenes",
+                    "familia_funcional": "materiales_almacenes",
+                    "nivel_jerarquico": "jefatura_superintendencia",
+                    "es_simulada": 1
+                }
+            ],
+            "tarea_correctiva": {
+                "motivo": "Sin afirmaciones vigentes admisibles; DEMO no acredita cobertura real.",
+                "consulta_es": "\"Minera Las Bambas\" \"almacenes\" \"superintendente\"",
+                "consulta_en": "\"Las Bambas\" \"warehouse\" \"superintendent\"",
+                "origen": "codigo",
+                "accion": "Investigar fuentes públicas oficiales y verificar el atributo antes de confirmar."
+            }
+        },
+        {
+            "id_celda": 9,
+            "familia": "materiales_almacenes",
+            "nivel": "profesional",
+            "estado": "sin_evidencia",
+            "etiqueta": "Sin evidencia",
+            "motivo": "Sin afirmaciones vigentes admisibles; DEMO no acredita cobertura real.",
+            "cargos": 4,
+            "afirmaciones": 4,
+            "afirmaciones_admisibles": 0,
+            "lista_cargos": [
+                {
+                    "id_cargo": 9,
+                    "codigo_demo": "DEMO-CARGO-009",
+                    "titulo_original": "Técnico Simulado de Materiales y Almacenes",
+                    "familia_funcional": "materiales_almacenes",
+                    "nivel_jerarquico": "profesional",
+                    "es_simulada": 1
+                },
+                {
+                    "id_cargo": 16,
+                    "codigo_demo": "DEMO-F5-A-C-eb0c8598",
+                    "titulo_original": "Almacenes e Inventarios",
+                    "familia_funcional": "materiales_almacenes",
+                    "nivel_jerarquico": "profesional",
+                    "es_simulada": 1
+                },
+                {
+                    "id_cargo": 19,
+                    "codigo_demo": "DEMO-F-A-C-fedfcf8b",
+                    "titulo_original": "Almacenes e Inventarios",
+                    "familia_funcional": "materiales_almacenes",
+                    "nivel_jerarquico": "profesional",
+                    "es_simulada": 1
+                },
+                {
+                    "id_cargo": 22,
+                    "codigo_demo": "DEMO-VIDEO-D6-A-C-03c95b94",
+                    "titulo_original": "Almacenes e Inventarios",
+                    "familia_funcional": "materiales_almacenes",
+                    "nivel_jerarquico": "profesional",
+                    "es_simulada": 1
+                }
+            ],
+            "tarea_correctiva": {
+                "motivo": "Sin afirmaciones vigentes admisibles; DEMO no acredita cobertura real.",
+                "consulta_es": "\"Minera Las Bambas\" \"materiales almacenes\" \"especialista\"",
+                "consulta_en": "\"Las Bambas\" \"materials warehouse\" \"specialist\"",
+                "origen": "codigo",
+                "accion": "Investigar fuentes públicas oficiales y verificar el atributo antes de confirmar."
+            }
+        }
+    ],
+    "vacios": [
+        {
+            "id_celda": 1,
+            "familia": "compras_bienes",
+            "nivel": "gerencia",
+            "estado": "sin_evidencia",
+            "etiqueta": "Sin evidencia",
+            "motivo": "Sin afirmaciones vigentes admisibles; DEMO no acredita cobertura real.",
+            "cargos": 4,
+            "afirmaciones": 10,
+            "afirmaciones_admisibles": 0,
+            "lista_cargos": [
+                {
+                    "id_cargo": 1,
+                    "codigo_demo": "DEMO-CARGO-001",
+                    "titulo_original": "Gerencia Simulada de Compras de Bienes",
+                    "familia_funcional": "compras_bienes",
+                    "nivel_jerarquico": "gerencia",
+                    "es_simulada": 1
+                },
+                {
+                    "id_cargo": 14,
+                    "codigo_demo": "DEMO-F5-A-C-85db95f0",
+                    "titulo_original": "Gerente de Abastecimiento",
+                    "familia_funcional": "compras_bienes",
+                    "nivel_jerarquico": "gerencia",
+                    "es_simulada": 1
+                },
+                {
+                    "id_cargo": 17,
+                    "codigo_demo": "DEMO-F-A-C-01815b31",
+                    "titulo_original": "Gerente de Abastecimiento",
+                    "familia_funcional": "compras_bienes",
+                    "nivel_jerarquico": "gerencia",
+                    "es_simulada": 1
+                },
+                {
+                    "id_cargo": 20,
+                    "codigo_demo": "DEMO-VIDEO-D6-A-C-f289d075",
+                    "titulo_original": "Gerente de Abastecimiento",
+                    "familia_funcional": "compras_bienes",
+                    "nivel_jerarquico": "gerencia",
+                    "es_simulada": 1
+                }
+            ],
+            "tarea_correctiva": {
+                "motivo": "Sin afirmaciones vigentes admisibles; DEMO no acredita cobertura real.",
+                "consulta_es": "\"Minera Las Bambas\" \"compras\" \"gerente\"",
+                "consulta_en": "\"Las Bambas\" \"procurement\" \"manager\"",
+                "origen": "codigo",
+                "accion": "Investigar fuentes públicas oficiales y verificar el atributo antes de confirmar."
+            }
+        },
+        {
+            "id_celda": 2,
+            "familia": "compras_bienes",
+            "nivel": "jefatura_superintendencia",
+            "estado": "sin_evidencia",
+            "etiqueta": "Sin evidencia",
+            "motivo": "Sin afirmaciones vigentes admisibles; DEMO no acredita cobertura real.",
+            "cargos": 3,
+            "afirmaciones": 5,
+            "afirmaciones_admisibles": 0,
+            "lista_cargos": [
+                {
+                    "id_cargo": 2,
+                    "codigo_demo": "DEMO-CARGO-002",
+                    "titulo_original": "Jefatura Simulada de Compras de Bienes",
+                    "familia_funcional": "compras_bienes",
+                    "nivel_jerarquico": "jefatura_superintendencia",
+                    "es_simulada": 1
+                },
+                {
+                    "id_cargo": 12,
+                    "codigo_demo": "DEMO-ATQ-2-C-24b7126f",
+                    "titulo_original": "Jefe de Compras de Bienes",
+                    "familia_funcional": "compras_bienes",
+                    "nivel_jerarquico": "jefatura_superintendencia",
+                    "es_simulada": 1
+                },
+                {
+                    "id_cargo": 23,
+                    "codigo_demo": "DEMO-F-EXF-0127-C-a2489135",
+                    "titulo_original": "Head of Maintenance Planning",
+                    "familia_funcional": "compras_bienes",
+                    "nivel_jerarquico": "jefatura_superintendencia",
+                    "es_simulada": 1
+                }
+            ],
+            "tarea_correctiva": {
+                "motivo": "Sin afirmaciones vigentes admisibles; DEMO no acredita cobertura real.",
+                "consulta_es": "\"Minera Las Bambas\" \"compras\" \"jefe\"",
+                "consulta_en": "\"Las Bambas\" \"procurement\" \"head\"",
+                "origen": "codigo",
+                "accion": "Investigar fuentes públicas oficiales y verificar el atributo antes de confirmar."
+            }
+        },
+        {
+            "id_celda": 3,
+            "familia": "compras_bienes",
+            "nivel": "profesional",
+            "estado": "sin_evidencia",
+            "etiqueta": "Sin evidencia",
+            "motivo": "Sin afirmaciones vigentes admisibles; DEMO no acredita cobertura real.",
+            "cargos": 3,
+            "afirmaciones": 5,
+            "afirmaciones_admisibles": 0,
+            "lista_cargos": [
+                {
+                    "id_cargo": 3,
+                    "codigo_demo": "DEMO-CARGO-003",
+                    "titulo_original": "Analista Simulado de Compras de Bienes",
+                    "familia_funcional": "compras_bienes",
+                    "nivel_jerarquico": "profesional",
+                    "es_simulada": 1
+                },
+                {
+                    "id_cargo": 11,
+                    "codigo_demo": "DEMO-ATQ-1-C-50c8f6cb",
+                    "titulo_original": "Gerencia de Logística",
+                    "familia_funcional": "compras_bienes",
+                    "nivel_jerarquico": "profesional",
+                    "es_simulada": 1
+                },
+                {
+                    "id_cargo": 13,
+                    "codigo_demo": "DEMO-ATQ-5-C-e498a4dc",
+                    "titulo_original": "vacante de compras",
+                    "familia_funcional": "compras_bienes",
+                    "nivel_jerarquico": "profesional",
+                    "es_simulada": 1
+                }
+            ],
+            "tarea_correctiva": {
+                "motivo": "Sin afirmaciones vigentes admisibles; DEMO no acredita cobertura real.",
+                "consulta_es": "\"Minera Las Bambas\" \"comprador\"",
+                "consulta_en": "\"Las Bambas\" \"buyer\"",
+                "origen": "codigo",
+                "accion": "Investigar fuentes públicas oficiales y verificar el atributo antes de confirmar."
+            }
+        },
+        {
+            "id_celda": 4,
+            "familia": "contratos",
+            "nivel": "gerencia",
+            "estado": "sin_evidencia",
+            "etiqueta": "Sin evidencia",
+            "motivo": "Sin afirmaciones vigentes admisibles; DEMO no acredita cobertura real.",
+            "cargos": 1,
+            "afirmaciones": 3,
+            "afirmaciones_admisibles": 0,
+            "lista_cargos": [
+                {
+                    "id_cargo": 4,
+                    "codigo_demo": "DEMO-CARGO-004",
+                    "titulo_original": "Simulated Contracts Manager",
+                    "familia_funcional": "contratos",
+                    "nivel_jerarquico": "gerencia",
+                    "es_simulada": 1
+                }
+            ],
+            "tarea_correctiva": {
+                "motivo": "Sin afirmaciones vigentes admisibles; DEMO no acredita cobertura real.",
+                "consulta_es": "\"Minera Las Bambas\" \"contratos\" \"gerente\"",
+                "consulta_en": "\"Las Bambas\" \"contracts\" \"manager\"",
+                "origen": "codigo",
+                "accion": "Investigar fuentes públicas oficiales y verificar el atributo antes de confirmar."
+            }
+        },
+        {
+            "id_celda": 5,
+            "familia": "contratos",
+            "nivel": "jefatura_superintendencia",
+            "estado": "sin_evidencia",
+            "etiqueta": "Sin evidencia",
+            "motivo": "Sin afirmaciones vigentes admisibles; DEMO no acredita cobertura real.",
+            "cargos": 4,
+            "afirmaciones": 5,
+            "afirmaciones_admisibles": 0,
+            "lista_cargos": [
+                {
+                    "id_cargo": 5,
+                    "codigo_demo": "DEMO-CARGO-005",
+                    "titulo_original": "Simulated Contracts Superintendent",
+                    "familia_funcional": "contratos",
+                    "nivel_jerarquico": "jefatura_superintendencia",
+                    "es_simulada": 1
+                },
+                {
+                    "id_cargo": 15,
+                    "codigo_demo": "DEMO-F5-A-C-a0958152",
+                    "titulo_original": "Superintendencia de Contratos",
+                    "familia_funcional": "contratos",
+                    "nivel_jerarquico": "jefatura_superintendencia",
+                    "es_simulada": 1
+                },
+                {
+                    "id_cargo": 18,
+                    "codigo_demo": "DEMO-F-A-C-ac928a54",
+                    "titulo_original": "Superintendencia de Contratos",
+                    "familia_funcional": "contratos",
+                    "nivel_jerarquico": "jefatura_superintendencia",
+                    "es_simulada": 1
+                },
+                {
+                    "id_cargo": 21,
+                    "codigo_demo": "DEMO-VIDEO-D6-A-C-abeec682",
+                    "titulo_original": "Superintendencia de Contratos",
+                    "familia_funcional": "contratos",
+                    "nivel_jerarquico": "jefatura_superintendencia",
+                    "es_simulada": 1
+                }
+            ],
+            "tarea_correctiva": {
+                "motivo": "Sin afirmaciones vigentes admisibles; DEMO no acredita cobertura real.",
+                "consulta_es": "\"Minera Las Bambas\" \"contratos\" \"jefatura superintendencia\"",
+                "consulta_en": "\"Las Bambas\" \"contracts\" \"head superintendent\"",
+                "origen": "codigo",
+                "accion": "Investigar fuentes públicas oficiales y verificar el atributo antes de confirmar."
+            }
+        },
+        {
+            "id_celda": 6,
+            "familia": "contratos",
+            "nivel": "profesional",
+            "estado": "sin_evidencia",
+            "etiqueta": "Sin evidencia",
+            "motivo": "Sin afirmaciones vigentes admisibles; DEMO no acredita cobertura real.",
+            "cargos": 2,
+            "afirmaciones": 3,
+            "afirmaciones_admisibles": 0,
+            "lista_cargos": [
+                {
+                    "id_cargo": 6,
+                    "codigo_demo": "DEMO-CARGO-006",
+                    "titulo_original": "Profesional Simulado de Contratos",
+                    "familia_funcional": "contratos",
+                    "nivel_jerarquico": "profesional",
+                    "es_simulada": 1
+                },
+                {
+                    "id_cargo": 10,
+                    "codigo_demo": "DEMO-CARGO-010",
+                    "titulo_original": "Especialista Simulado de Gestión Contractual",
+                    "familia_funcional": "contratos",
+                    "nivel_jerarquico": "profesional",
+                    "es_simulada": 1
+                }
+            ],
+            "tarea_correctiva": {
+                "motivo": "Sin afirmaciones vigentes admisibles; DEMO no acredita cobertura real.",
+                "consulta_es": "\"Minera Las Bambas\" \"contratos\" \"especialista\"",
+                "consulta_en": "\"Las Bambas\" \"contracts\" \"specialist\"",
+                "origen": "codigo",
+                "accion": "Investigar fuentes públicas oficiales y verificar el atributo antes de confirmar."
+            }
+        },
+        {
+            "id_celda": 7,
+            "familia": "materiales_almacenes",
+            "nivel": "gerencia",
+            "estado": "sin_evidencia",
+            "etiqueta": "Sin evidencia",
+            "motivo": "Sin afirmaciones vigentes admisibles; DEMO no acredita cobertura real.",
+            "cargos": 1,
+            "afirmaciones": 1,
+            "afirmaciones_admisibles": 0,
+            "lista_cargos": [
+                {
+                    "id_cargo": 7,
+                    "codigo_demo": "DEMO-CARGO-007",
+                    "titulo_original": "Gerencia Simulada de Materiales y Almacenes",
+                    "familia_funcional": "materiales_almacenes",
+                    "nivel_jerarquico": "gerencia",
+                    "es_simulada": 1
+                }
+            ],
+            "tarea_correctiva": {
+                "motivo": "Sin afirmaciones vigentes admisibles; DEMO no acredita cobertura real.",
+                "consulta_es": "\"Minera Las Bambas\" \"materiales almacenes\" \"gerente\"",
+                "consulta_en": "\"Las Bambas\" \"materials warehouse\" \"manager\"",
+                "origen": "codigo",
+                "accion": "Investigar fuentes públicas oficiales y verificar el atributo antes de confirmar."
+            }
+        },
+        {
+            "id_celda": 8,
+            "familia": "materiales_almacenes",
+            "nivel": "jefatura_superintendencia",
+            "estado": "sin_evidencia",
+            "etiqueta": "Sin evidencia",
+            "motivo": "Sin afirmaciones vigentes admisibles; DEMO no acredita cobertura real.",
+            "cargos": 1,
+            "afirmaciones": 1,
+            "afirmaciones_admisibles": 0,
+            "lista_cargos": [
+                {
+                    "id_cargo": 8,
+                    "codigo_demo": "DEMO-CARGO-008",
+                    "titulo_original": "Jefatura Simulada de Materiales y Almacenes",
+                    "familia_funcional": "materiales_almacenes",
+                    "nivel_jerarquico": "jefatura_superintendencia",
+                    "es_simulada": 1
+                }
+            ],
+            "tarea_correctiva": {
+                "motivo": "Sin afirmaciones vigentes admisibles; DEMO no acredita cobertura real.",
+                "consulta_es": "\"Minera Las Bambas\" \"almacenes\" \"superintendente\"",
+                "consulta_en": "\"Las Bambas\" \"warehouse\" \"superintendent\"",
+                "origen": "codigo",
+                "accion": "Investigar fuentes públicas oficiales y verificar el atributo antes de confirmar."
+            }
+        },
+        {
+            "id_celda": 9,
+            "familia": "materiales_almacenes",
+            "nivel": "profesional",
+            "estado": "sin_evidencia",
+            "etiqueta": "Sin evidencia",
+            "motivo": "Sin afirmaciones vigentes admisibles; DEMO no acredita cobertura real.",
+            "cargos": 4,
+            "afirmaciones": 4,
+            "afirmaciones_admisibles": 0,
+            "lista_cargos": [
+                {
+                    "id_cargo": 9,
+                    "codigo_demo": "DEMO-CARGO-009",
+                    "titulo_original": "Técnico Simulado de Materiales y Almacenes",
+                    "familia_funcional": "materiales_almacenes",
+                    "nivel_jerarquico": "profesional",
+                    "es_simulada": 1
+                },
+                {
+                    "id_cargo": 16,
+                    "codigo_demo": "DEMO-F5-A-C-eb0c8598",
+                    "titulo_original": "Almacenes e Inventarios",
+                    "familia_funcional": "materiales_almacenes",
+                    "nivel_jerarquico": "profesional",
+                    "es_simulada": 1
+                },
+                {
+                    "id_cargo": 19,
+                    "codigo_demo": "DEMO-F-A-C-fedfcf8b",
+                    "titulo_original": "Almacenes e Inventarios",
+                    "familia_funcional": "materiales_almacenes",
+                    "nivel_jerarquico": "profesional",
+                    "es_simulada": 1
+                },
+                {
+                    "id_cargo": 22,
+                    "codigo_demo": "DEMO-VIDEO-D6-A-C-03c95b94",
+                    "titulo_original": "Almacenes e Inventarios",
+                    "familia_funcional": "materiales_almacenes",
+                    "nivel_jerarquico": "profesional",
+                    "es_simulada": 1
+                }
+            ],
+            "tarea_correctiva": {
+                "motivo": "Sin afirmaciones vigentes admisibles; DEMO no acredita cobertura real.",
+                "consulta_es": "\"Minera Las Bambas\" \"materiales almacenes\" \"especialista\"",
+                "consulta_en": "\"Las Bambas\" \"materials warehouse\" \"specialist\"",
+                "origen": "codigo",
+                "accion": "Investigar fuentes públicas oficiales y verificar el atributo antes de confirmar."
+            }
+        }
+    ],
+    "limite_declarado": {
+        "nota": "La ausencia de evidencia no implica inexistencia; la investigación no es exhaustiva."
+    }
+}

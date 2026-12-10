@@ -81,6 +81,18 @@ final class MotorVerifier
         $q=$db->prepare('INSERT INTO motor_descarte(id_ejecucion,candidato_json,regla,motivo) VALUES (?,?,?,?)');
         $q->execute([$run,$candidate===null?null:json_encode($candidate,JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR),$rule,$reason]);
     }
+    /** VR-9 EXF-0127: contactos personales no ingresan como afirmaciones. */
+    public static function vr9(array $candidate): bool
+    {
+        foreach (['valor', 'texto_literal'] as $field) {
+            $text = (string) ($candidate[$field] ?? '');
+            if (preg_match('/[A-Z0-9._%+\-]+@[A-Z0-9.\-]+\.[A-Z]{2,}/iu', $text)) return true;
+            // Celular peruano, internacional y marcador enmascarado de la fuente.
+            if (preg_match('/(?<![\p{L}\d])(?:\+?51[ .()-]*)?9(?:[ .()-]*[0-9Xx]){8}(?![\p{L}\d])/u', $text)) return true;
+            if (preg_match('/(?<![\p{L}\d])\+(?:[ .()-]*\d){8,15}(?![\p{L}\d])/u', $text)) return true;
+        }
+        return false;
+    }
     public static function verify(array $payload,array $source,string $text): array
     {
         $spans=self::instructionSpans($payload['instrucciones_detectadas'],$text);$ok=[];$no=[];
@@ -88,7 +100,8 @@ final class MotorVerifier
             // El código también reconoce una vacante aunque el candidato omita la marca.
             if ($c['sujeto_tipo']==='cargo' && preg_match('/\bVacante\s*:/iu',$text)) $c['es_vacante']=true;
             $rule=null;$reason='';
-            if (!self::vr2($c,$text)) {$rule='VR-2';$reason='La cita no está en el texto fuente.';}
+            if (self::vr9($c)) {$rule='VR-9';$reason='Contacto personal en valor o cita; no se admite como afirmación.';}
+            elseif (!self::vr2($c,$text)) {$rule='VR-2';$reason='La cita no está en el texto fuente.';}
             elseif (self::vr6($c,$spans)) {$rule='VR-6';$reason='Candidato contenido en una instrucción incrustada.';}
             elseif (!$c['es_inferencia'] && $c['atributo']!=='titulo' && strpos(self::normalize($c['texto_literal']),self::normalize($c['valor']))===false) {$rule='VR-2';$reason='El valor no está respaldado literalmente en la cita.';}
             elseif (self::vr5($c)==='rechazar_vinculo') {$rule='VR-5';$reason='Una vacante no puede crear vínculo laboral.';}

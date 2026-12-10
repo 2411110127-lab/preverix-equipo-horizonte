@@ -1,0 +1,26 @@
+{
+    "id_ejecucion": 12,
+    "propuestas": 1,
+    "aceptadas": [],
+    "duplicadas": [],
+    "descartadas": [
+        {
+            "candidato": {
+                "sujeto_tipo": "persona",
+                "sujeto": "DEMO-P-11",
+                "atributo": "canal",
+                "valor": "demo.exf-0127@correo-personal.pe",
+                "texto_literal": "Contacto: demo.exf-0127@correo-personal.pe · celular 9XX XXX XXX.",
+                "idioma": "es",
+                "traduccion_es": null,
+                "es_inferencia": false,
+                "es_vacante": false
+            },
+            "regla": "VR-9",
+            "motivo": "Contacto personal en valor o cita; no se admite como afirmación."
+        }
+    ],
+    "instrucciones_detectadas": [],
+    "proveedor": "fixture_determinista",
+    "modelo": "sin API"
+}

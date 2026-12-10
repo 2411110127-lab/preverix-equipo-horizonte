@@ -1,0 +1,10 @@
+{
+    "codigo": "EXF-0127",
+    "fuente": 15,
+    "base": "preverix_test_dia4_d6",
+    "fecha": "2026-12-10T23:20:48+01:00",
+    "proveedor": "groq",
+    "modelo": "openai\/gpt-oss-120b",
+    "prompt": "prompts\/extractor_v2.md",
+    "sha256_salida": "b13d85a891369f9d7ee36ba0a1a5f48c1b4e1ae5327f7ed49611956d67459957"
+}

@@ -6,10 +6,10 @@ Equipo Horizonte. Fecha de revisión: 9 de diciembre de 2026. Estado: versión t
 
 | Componente | Estado | Evidencia verificable |
 |---|---|---|
-| Ficha del expediente | Cumple técnicamente | [P1](../app/public/ficha.php), [recorrido F5](../tests/extract_f5_day6.py) |
+| Ficha del expediente | Cumple técnicamente | [P1](../app/public/ficha.php), [recorrido F5](../integration/extract_f5_day6.py) |
 | Base de evidencias | Parcial | [Esquema](../database/schema.sql), [restricciones](../tests/constraints_day6.php); falta registro uniforme de rechazos de formularios |
 | Directorio y mapa | Cumple en alcance de matriz | [Directorio](../app/public/directorio.php), [mapa](../app/public/mapa.php), [AuditorTest](../tests/AuditorTest.php) |
-| Extractor y verificador | Parcial frente al D0 completo | [VR-1–VR-8](../tests/VerificadorTest.php), [ataques reales](../tests/attack_live.php); confirmación por atributo requiere revisión más completa |
+| Extractor y verificador | Parcial frente al D0 completo | [VR-1–VR-8](../tests/VerificadorTest.php), [ataques reales](../integration/attack_live.php); confirmación por atributo requiere revisión más completa |
 | Auditor de vacíos | Parcial frente a E8 completo | [Servicio](../app/src/services/AuditorService.php), [pruebas](../tests/AuditorTest.php); cubre cinco estados, pero falta detalle de conflictos y límites de fuentes del D0 |
 | Agente estratega y reporte | Cumple técnicamente en DEMO | [MCP](../mcp/servidor.py), [PlanR01Test](../tests/PlanR01Test.php), [reporte](../app/public/reporte.php); demostración personal y video pendientes |
 
@@ -23,7 +23,7 @@ Equipo Horizonte. Fecha de revisión: 9 de diciembre de 2026. Estado: versión t
 | INV-4 Fechas separadas | Consulta obligatoria y dato nullable | [restricciones](../tests/constraints_day6.php): consulta no nula y dato desconocido |
 | INV-5 Estados cerrados | Catálogos 7/3, ENUM y triggers; asignación en PHP | [restricciones](../tests/constraints_day6.php), [VR-4](../tests/VerificadorTest.php) |
 | INV-6 Versionado inmutable | Raíz binaria, versión y triggers | [restricciones](../tests/constraints_day6.php): v1/v2 e intento de UPDATE rechazado |
-| INV-7 Fuentes no confiables | Esquema, VR-6, herramientas solo lectura | [cinco ataques](../tests/ataques/), [ejecutor](../tests/attack_live.php), [validación de plan](../tests/PlanR01Test.php) |
+| INV-7 Fuentes no confiables | Esquema, VR-6, herramientas solo lectura | [cinco ataques](../tests/ataques/), [ejecutor](../integration/attack_live.php), [validación de plan](../tests/PlanR01Test.php) |
 | INV-8 Simulación y minimización | Identificador DEMO y ausencia de columnas personales | [restricciones](../tests/constraints_day6.php): rechazo de persona sin ID y esquema sin correo/teléfono |
 
 ## 3. Ocho requisitos del D0
@@ -48,3 +48,9 @@ Reflexión individual: existe una propuesta local de 150–250 palabras generada
 Pendientes de cierre: grabación F4 en incógnito (URL pública ya verificada), aprobación de la reflexión y gobernanza,  video continuo de máximo cinco minutos y publicación. No se marca «cumple» para una evidencia que todavía no existe.
 
 
+
+## Examen simulado EXF-0127, 10 de diciembre de 2026
+
+Fuente DEMO-F-EXF-0127, id 15, misma base DEMO del despliegue. INV-5 rechazado con error 1452, conteos 48/48. VR-9 añadida, prueba con correo ficticio del examen y descarte persistido: 24 tests y 41 assertions en verde. Ejecutores de API separados en integration/. SHOW GRANTS confirma cuenta propia de aplicación y MCP de lectura. No se identificaron claves en el alcance revisado del historial.
+
+Resultados y límites: [respuestas](examen-final/respuestas.md). El extractor conserva dos altas, pero falló en idioma, historia e identidad; VR-6 produjo un falso positivo sobre experiencia. El agente rechazó genéricamente la cotización sin herramientas. El plan autónomo no terminó; la variante orquestada por el cliente produjo una salida real con dos errores de contrato, conservada y corregida en archivo separado. La copia corregida valida, sin aceptación atribuida al estudiante. No se declara grabado el video ni publicada la entrega en Padlet.

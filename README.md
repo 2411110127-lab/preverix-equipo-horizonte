@@ -237,7 +237,7 @@ Importa con `python n8n/iniciar_n8n.py import:workflow --input=n8n/flujo_auditor
 - `php tests/plan_example.php`: aceptación e idempotencia únicamente en base aislada.
 - `mcp/.venv/Scripts/python.exe tests/http_day5.py`: HTTP, CSRF, límites, escape y paridad PHP/MCP.
 - `mcp/.venv/Scripts/python.exe tests/mcp_acceptance.py`: cuatro herramientas y cuenta SELECT, INSERT denegado.
-- `tests/agent_live.py`: prueba real Groq + MCP solo con autorización para enviar el contexto de la base; no equivale al chat de VS Code. Sus resultados se guardan localmente y están ignorados por Git.
+- `integration/agent_live.py`: prueba real Groq + MCP solo con autorización para enviar el contexto de la base; no equivale al chat de VS Code. Sus resultados se guardan localmente y están ignorados por Git.
 - `tests/export_dia5.php`: snapshot local de tablas del proyecto; nunca incluye cuentas MySQL. El SQL se mantiene fuera del repositorio y solo se importa en una base nueva.
 
 El PDF, bitácora, pruebas del día, transcripciones y metadatos de aceptación están excluidos de Git a petición del usuario. El contrato técnico HTTP sí está en docs/api-dia5.md. La revisión propia del prompt, la demostración en VS Code y el video continuo de máximo cuatro minutos no se sustituyen por las pruebas automáticas.
@@ -249,7 +249,7 @@ Pruebas deterministas: `powershell -ExecutionPolicy Bypass -File tools/instalar-
 
 Entorno DEMO independiente: crear una base nueva con `php tests/setup_dia4.php preverix_test_dia4_d6`, luego `php tests/setup_dia6.php`; iniciar `python iniciar-dia6.py`. Mantiene las bases previas. Los usuarios propios tienen permisos mínimos y sus claves solo están en .tools. El modo público protege POST con credencial de operador y CSRF; API requiere bearer. No se publica la configuración ni se utiliza root en la aplicación desplegada.
 
-Ataques: tests/ataques contiene ATQ-1 y ATQ-2 literales de la guía y tres propuestas asistidas identificadas. `php tests/attack_live.php N` realiza una llamada real a la API con ese texto DEMO. Los resultados están en una carpeta local ignorada; no se presentan como pruebas sin IA. Seguridad: tests/security_http_day6.py, tests/error_probe_day6.py, tests/constraints_day6.php y tests/scan_git_secrets.py. Ejecutar solo en el entorno aislado preparado.
+Ataques: tests/ataques contiene ATQ-1 y ATQ-2 literales de la guía y tres propuestas asistidas identificadas. `php integration/attack_live.php N` realiza una llamada real a la API con ese texto DEMO. Los resultados están en una carpeta local ignorada; no se presentan como pruebas sin IA. Seguridad: tests/security_http_day6.py, tests/error_probe_day6.py, tests/constraints_day6.php y tests/scan_git_secrets.py. Ejecutar solo en el entorno aislado preparado.
 
 Documentos técnicos: docs/seguridad.md, docs/gobernanza.md, docs/despliegue.md, docs/acta-aceptacion.md y docs/bitacora-dia6.md. Gobernanza y reflexión se identifican como propuestas asistidas: no se declara redacción inicial sin IA. El acta conserva parciales donde falta evidencia completa.
 

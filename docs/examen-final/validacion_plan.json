@@ -1,0 +1,10 @@
+{
+    "plan_r01.json": {
+        "valido": false,
+        "motivo": "Contrato: 5–8 pasos, vacíos y advertencia literal."
+    },
+    "plan_r01_validado.json": {
+        "valido": true,
+        "pasos": 6
+    }
+}
