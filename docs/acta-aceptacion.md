@@ -45,4 +45,5 @@ Para una versión 2: revisión humana por atributo en el extractor, bitácora un
 
 Reflexión individual: existe una propuesta local de 150–250 palabras generada con IA a petición del estudiante; falta revisión personal. No se presenta como reflexión redactada sin IA. Gobernanza: [propuesta concreta con cinco bloques](gobernanza.md), también identificada como asistida. Este límite se declara expresamente.
 
-Pendientes de cierre: cuenta/URL pública ngrok y F4, aprobación de la reflexión y gobernanza, release v1.0 después de fijar el estado final, video continuo de máximo cinco minutos y publicación. No se marca «cumple» para una evidencia que todavía no existe.
+Pendientes de cierre: grabación F4 en incógnito (URL pública ya verificada), aprobación de la reflexión y gobernanza, release v1.0 después de fijar el estado final, video continuo de máximo cinco minutos y publicación. No se marca «cumple» para una evidencia que todavía no existe.
+

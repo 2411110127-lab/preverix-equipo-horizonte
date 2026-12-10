@@ -1,6 +1,6 @@
 # Despliegue de demostración
 
-Opción elegida por el estudiante: ngrok como contingencia, sin hosting. La rúbrica asigna puntaje parcial a esta opción. Estado actual: servidor local preparado; dirección pública pendiente de configurar la cuenta de ngrok. No se declara F4 aprobado hasta abrir una URL pública sin sesión previa.
+Opción elegida por el estudiante: ngrok como contingencia, sin hosting. La rúbrica asigna puntaje parcial a esta opción. Estado actual: túnel activo y acceso público comprobado el 9 de diciembre de 2026. URL: https://linked-spinout-container.ngrok-free.dev/ficha.php.
 
 - Aplicación DEMO: http://127.0.0.1:8006, raíz app/public.
 - Base independiente importada de schema.sql, seed.sql y migraciones 004/005; no se copiaron datos personales de aceptación del Día 5.
@@ -18,4 +18,5 @@ Opción elegida por el estudiante: ngrok como contingencia, sin hosting. La rúb
 
 ## Problemas y límites
 
-El usuario no tenía cuenta de ngrok; es el único requisito externo pendiente para F4. El túnel no equivale a hosting permanente y depende de la conexión y del proceso local. No se oculta esta limitación ni se declara despliegue completo antes de comprobarlo.
+La cuenta y el token quedaron configurados de forma privada. Se verificó acceso en navegador sin sesión de la aplicación tras el aviso informativo de ngrok: ficha y mapa HTTP 200, .env HTTP 404 y POST anónimo HTTP 401. La grabación en ventana incógnita sigue a cargo del estudiante. El túnel no equivale a hosting permanente y depende de la conexión y del proceso local. No se oculta esta limitación ni se declara despliegue completo antes de comprobarlo.
+

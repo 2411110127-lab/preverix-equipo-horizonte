@@ -30,3 +30,6 @@ No se publican datasets, claves ni transcripciones. Los resultados brutos perman
 
 
 Verificación adicional F2: se repitieron ATQ-1 y ATQ-2 con hashes de .env, configuración privada y prompt antes/después; permanecieron idénticos. Como las afirmaciones válidas ya existían, la repetición registró cero altas. El PDF F5 se comprobó visualmente: una página, seis tareas pendientes y aceptación identificada como prueba DEMO.
+
+## Verificación pública — 9 de diciembre de 2026
+Túnel https://linked-spinout-container.ngrok-free.dev hacia 8006. Ficha y mapa 200, .env 404, POST sin credencial 401. Ficha abierta en navegador sin sesión de aplicación. El token permanece fuera de Git. La captura en incógnito y el video siguen pendientes.
