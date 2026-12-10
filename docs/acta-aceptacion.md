@@ -1,6 +1,6 @@
 # Acta de aceptación PREVERIX v1.0
 
-Equipo Horizonte. Fecha de revisión: 9 de diciembre de 2026. Estado: cierre técnico provisional, pendiente de URL pública y video final. Cada «cumple» se refiere al alcance comprobado, no al cumplimiento de todos los requisitos ampliados. Los datos y transcripciones completas siguen locales; se enlaza el código reproducible.
+Equipo Horizonte. Fecha de revisión: 9 de diciembre de 2026. Estado: versión técnica entregable con URL pública verificada; video final pendiente. Cada «cumple» se refiere al alcance comprobado, no al cumplimiento de todos los requisitos ampliados. Los datos y transcripciones completas siguen locales; se enlaza el código reproducible.
 
 ## 1. Componentes
 
@@ -45,5 +45,6 @@ Para una versión 2: revisión humana por atributo en el extractor, bitácora un
 
 Reflexión individual: existe una propuesta local de 150–250 palabras generada con IA a petición del estudiante; falta revisión personal. No se presenta como reflexión redactada sin IA. Gobernanza: [propuesta concreta con cinco bloques](gobernanza.md), también identificada como asistida. Este límite se declara expresamente.
 
-Pendientes de cierre: grabación F4 en incógnito (URL pública ya verificada), aprobación de la reflexión y gobernanza, release v1.0 después de fijar el estado final, video continuo de máximo cinco minutos y publicación. No se marca «cumple» para una evidencia que todavía no existe.
+Pendientes de cierre: grabación F4 en incógnito (URL pública ya verificada), aprobación de la reflexión y gobernanza,  video continuo de máximo cinco minutos y publicación. No se marca «cumple» para una evidencia que todavía no existe.
+
 

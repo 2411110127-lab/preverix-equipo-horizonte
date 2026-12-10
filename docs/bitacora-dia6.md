@@ -33,3 +33,6 @@ Verificación adicional F2: se repitieron ATQ-1 y ATQ-2 con hashes de .env, conf
 
 ## Verificación pública — 9 de diciembre de 2026
 Túnel https://linked-spinout-container.ngrok-free.dev hacia 8006. Ficha y mapa 200, .env 404, POST sin credencial 401. Ficha abierta en navegador sin sesión de aplicación. El token permanece fuera de Git. La captura en incógnito y el video siguen pendientes.
+
+## Preparación de v1.0
+Se revisaron coherencia y redacción de gobernanza y reflexión asistidas. La reflexión permanece privada y su revisión técnica no sustituye la valoración personal del estudiante. La versión conserva los requisitos parciales del acta; no declara grabado ni publicado el video.

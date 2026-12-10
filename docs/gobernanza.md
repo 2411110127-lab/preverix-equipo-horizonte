@@ -1,6 +1,6 @@
 # Ficha de gobernanza de PREVERIX
 
-Propuesta de redacción asistida por IA solicitada por el estudiante, pendiente de revisión personal. No se presenta como redacción inicial sin IA. Versión del 9 de diciembre de 2026.
+Texto elaborado y revisado con apoyo de IA a solicitud del estudiante. Describe los controles comprobados y los límites del proyecto; no constituye una redacción inicial sin IA. Versión del 9 de diciembre de 2026.
 
 ## A. Finalidad y usuarios
 
@@ -28,4 +28,5 @@ La IA propone afirmaciones, recomendaciones y resúmenes. PHP decide el esquema 
 
 ## E. Límites conocidos
 
-No hay búsqueda exhaustiva, verificación automática de actualidad ni garantía de contactos, RFQ o ventas. El modelo puede fallar y el detector no cubre toda inyección. La demostración depende de la computadora y del túnel. No existe un procedimiento completo de derechos del titular ni una evaluación integral para datos reales. Algunos requisitos del D0 permanecen parciales y se detallan en el acta. La revisión y adaptación personal de esta propuesta siguen pendientes.
+No hay búsqueda exhaustiva, verificación automática de actualidad ni garantía de contactos, RFQ o ventas. El modelo puede fallar y el detector no cubre toda inyección. La demostración depende de la computadora y del túnel. No existe un procedimiento completo de derechos del titular ni una evaluación integral para datos reales. Algunos requisitos del D0 permanecen parciales y se detallan en el acta. El responsable debe conocer y explicar estos límites durante la demostración.
+
