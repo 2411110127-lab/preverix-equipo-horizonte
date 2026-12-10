@@ -28,7 +28,7 @@ if(isset($db,$exp) && $sources===[]) {
 }
 ?>
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Motor IA · PREVERIX</title><link rel="stylesheet" href="css/app.css"></head><body>
-<header class="topbar"><a class="brand" href="ficha.php">PREVERIX <small>Equipo Horizonte</small></a><nav><a class="nav-item" href="ficha.php">Ficha</a><a class="nav-item" href="directorio.php">Directorio</a><a class="nav-item" href="afirmacion.php">Afirmaciones</a><a class="nav-item is-active" href="extraer.php">Motor IA</a><a class="nav-item" href="mapa.php">Auditor y mapa</a><a class="nav-item" href="plan.php">Plan R01</a></nav></header>
+<?php require __DIR__ . '/../templates/navigation.php'; ?>
 <main class="page-shell"><section class="page-heading"><div><p class="eyebrow">DÍA 4 · LA IA PROPONE, EL CÓDIGO DECIDE</p><h1>Extraer afirmaciones</h1><p>Texto registrado → API → verificador PHP → evidencias y descartes.</p></div></section>
 <section class="notice"><strong>Fuentes de prueba simuladas.</strong> Los textos A–C pertenecen a la guía. Sus nombres DEMO, estados y vínculos no acreditan hechos reales. Esta pantalla solo procesa la API configurada; no presenta fixtures como respuestas reales.</section>
 <?php if($error!==''):?><section class="notice notice-error" role="alert"><?=h($error)?></section><?php endif;?>

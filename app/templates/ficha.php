@@ -10,19 +10,7 @@ declare(strict_types=1);
     <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
-<header class="topbar">
-    <a class="brand" href="index.php" aria-label="PREVERIX, inicio">
-        <span class="brand-mark">P</span>
-        <span>PREVERIX <small>Equipo Horizonte</small></span>
-    </a>
-    <nav aria-label="Navegación principal">
-        <a class="nav-item is-active" href="ficha.php" aria-current="page">P1 · Ficha</a>
-        <a class="nav-item" href="directorio.php">P2 · Directorio</a>
-        <a class="nav-item" href="directorio.php">P3 · Detalle <small>Desde P2</small></a>
-        <a class="nav-item" href="afirmacion.php">P4 · Afirmaciones</a>
-        <a class="nav-item" href="extraer.php">D4 · Motor IA</a>
-    <a class="nav-item" href="mapa.php">Auditor y mapa</a><a class="nav-item" href="plan.php">Plan R01</a></nav>
-</header>
+<?php require __DIR__ . '/navigation.php'; ?>
 
 <main class="page-shell">
     <section class="page-heading">

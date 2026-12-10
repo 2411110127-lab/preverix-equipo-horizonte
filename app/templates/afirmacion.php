@@ -48,19 +48,7 @@ $fieldValue = static function (string $key) use ($formValues): string {
     <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
-<header class="topbar">
-    <a class="brand" href="index.php" aria-label="PREVERIX, inicio">
-        <span class="brand-mark">P</span>
-        <span>PREVERIX <small>Equipo Horizonte</small></span>
-    </a>
-    <nav aria-label="Navegación principal">
-        <a class="nav-item" href="ficha.php">P1 · Ficha</a>
-        <a class="nav-item" href="directorio.php">P2 · Directorio</a>
-        <a class="nav-item" href="directorio.php">P3 · Detalle</a>
-        <a class="nav-item is-active" href="afirmacion.php" aria-current="page">P4 · Afirmaciones</a>
-        <a class="nav-item" href="extraer.php">D4 · Motor IA</a>
-    <a class="nav-item" href="mapa.php">Auditor y mapa</a><a class="nav-item" href="plan.php">Plan R01</a></nav>
-</header>
+<?php require __DIR__ . '/navigation.php'; ?>
 
 <main class="page-shell">
     <p class="back-link">
