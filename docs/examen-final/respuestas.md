@@ -1,4 +1,4 @@
-# Examen simulado PREVERIX — EXF-0127
+# Examen PREVERIX — EXF-0127
 
 Estudiante: ELOY FRANCESCO MATOS GUANDO. Matrícula: 2411110127. Equipo Horizonte, individual. Fecha: 10 de diciembre de 2026. Repositorio: https://github.com/2411110127-lab/preverix-equipo-horizonte. Hora límite: no comunicada en este chat.
 
@@ -141,7 +141,7 @@ Orden propuesto de cambios, sin aplicarlos como nuevas funcionalidades del exame
 
 No agregaría columnas de correo/celular personal en `database/schema.sql` para satisfacer ese pedido.
 
-### 5.c Registro de uso de IA en este examen simulado
+### 5.c Registro de uso de IA en este examen
 
 Herramientas: Codex para lectura del examen, revisión de código, VR-9, pruebas y borrador de respuestas; Groq para extracción real y prueba del agente con MCP; búsqueda web para consultar el texto oficial de la Ley 29733. Se utilizó IA en P1–P5 y se declara.
 

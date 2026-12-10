@@ -1,4 +1,4 @@
-# EXF-0127 — Examen simulado
+# EXF-0127 — Examen
 
 - [Respuestas y diagnóstico](respuestas.md).
 - [Guion de práctica, máximo 12 minutos](guion-video.md).

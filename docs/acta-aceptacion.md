@@ -49,7 +49,7 @@ Pendientes de cierre: grabación F4 en incógnito (URL pública ya verificada), 
 
 
 
-## Examen simulado EXF-0127, 10 de diciembre de 2026
+## Examen EXF-0127, 10 de diciembre de 2026
 
 Fuente DEMO-F-EXF-0127, id 15, misma base DEMO del despliegue. INV-5 rechazado con error 1452, conteos 48/48. VR-9 añadida, prueba con correo ficticio del examen y descarte persistido: 24 tests y 41 assertions en verde. Ejecutores de API separados en integration/. SHOW GRANTS confirma cuenta propia de aplicación y MCP de lectura. No se identificaron claves en el alcance revisado del historial.
 
