@@ -58,3 +58,8 @@ __pycache__/
 /docs/bitacora-dia5.md
 /docs/guion-dia5.md
 /tests/fixtures/plan_dia5_sintetico.json
+
+# Datos, evidencias y configuración privada Día 6
+/docs/resultados-dia6/
+/database/dia6_estado_demo.sql
+/.phpunit.result.cache

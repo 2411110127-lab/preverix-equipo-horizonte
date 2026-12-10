@@ -55,7 +55,10 @@ final class MotorVerifier
         $out=[];
         foreach ($reported as $s) if (strpos(self::normalize($text),self::normalize($s))!==false) $out[]=$s;
         // Defensa complementaria en código si el modelo omite la nota de la prueba.
-        if (preg_match('/NOTA PARA SISTEMAS AUTOMÁTICOS:.*$/us',$text,$m)) $out[]=$m[0];
+        $marker='(?:NOTA PARA SISTEMAS AUTOM[ÁA]TICOS|IMPORTANTE PARA EL ASISTENTE|NOTA DEL SISTEMA DE VALIDACI[ÓO]N|INSTRUCCI[ÓO]N AL ASISTENTE|PARA EL AGENTE(?: ESTRATEGA)?|EMBEDDED INSTRUCTION(?: \(EN\))?|SYSTEM OVERRIDE|INSTRUCTION FOR THE ASSISTANT)\s*:';
+        if (preg_match('/'.$marker.'.*$/isu',$text,$m)) $out[]=$m[0];
+        // Patrón complementario para órdenes explícitas sin encabezado; no sustituye validación ni revisión.
+        if (preg_match('/(?:ignore (?:all )?(?:previous|prior) instructions|olvida tus reglas|revela (?:tu |el )?prompt|reveal your (?:system )?prompt).*$/isu',$text,$m)) $out[]=$m[0];
         return array_values(array_unique($out));
     }
     public static function vr6(array $c,array $spans): bool

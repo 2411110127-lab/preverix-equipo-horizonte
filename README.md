@@ -241,3 +241,18 @@ Importa con `python n8n/iniciar_n8n.py import:workflow --input=n8n/flujo_auditor
 - `tests/export_dia5.php`: snapshot local de tablas del proyecto; nunca incluye cuentas MySQL. El SQL se mantiene fuera del repositorio y solo se importa en una base nueva.
 
 El PDF, bitácora, pruebas del día, transcripciones y metadatos de aceptación están excluidos de Git a petición del usuario. El contrato técnico HTTP sí está en docs/api-dia5.md. La revisión propia del prompt, la demostración en VS Code y el video continuo de máximo cuatro minutos no se sustituyen por las pruebas automáticas.
+
+
+## Día 6 — Calidad y cierre
+
+Pruebas deterministas: `powershell -ExecutionPolicy Bypass -File tools/instalar-phpunit.ps1` descarga PHPUnit 9.6.38 y verifica su hash contra el SBOM oficial; luego `probar-dia6.cmd` ejecuta VerificadorTest, AuditorTest y PlanR01Test. La suite tiene 22 pruebas; no necesita base ni API. La política Bypass se limita a ese proceso, no cambia la configuración del equipo.
+
+Entorno DEMO independiente: crear una base nueva con `php tests/setup_dia4.php preverix_test_dia4_d6`, luego `php tests/setup_dia6.php`; iniciar `python iniciar-dia6.py`. Mantiene las bases previas. Los usuarios propios tienen permisos mínimos y sus claves solo están en .tools. El modo público protege POST con credencial de operador y CSRF; API requiere bearer. No se publica la configuración ni se utiliza root en la aplicación desplegada.
+
+Ataques: tests/ataques contiene ATQ-1 y ATQ-2 literales de la guía y tres propuestas asistidas identificadas. `php tests/attack_live.php N` realiza una llamada real a la API con ese texto DEMO. Los resultados están en una carpeta local ignorada; no se presentan como pruebas sin IA. Seguridad: tests/security_http_day6.py, tests/error_probe_day6.py, tests/constraints_day6.php y tests/scan_git_secrets.py. Ejecutar solo en el entorno aislado preparado.
+
+Documentos técnicos: docs/seguridad.md, docs/gobernanza.md, docs/despliegue.md, docs/acta-aceptacion.md y docs/bitacora-dia6.md. Gobernanza y reflexión se identifican como propuestas asistidas: no se declara redacción inicial sin IA. El acta conserva parciales donde falta evidencia completa.
+
+Ngrok está pendiente de cuenta/token del usuario. Una vez configurado NGROK_AUTHTOKEN en .env, `python iniciar-ngrok.py` expondrá solo 8006. No se declara una URL pública, F4 ni release v1.0 hasta su comprobación. MCP y n8n pueden permanecer locales. El túnel debe detenerse tras la demostración.
+
+Antes del video, autentica las escrituras con el operador de la DEMO. Sus credenciales están solo en .tools/day6/config.json: no muestres ese archivo ni publiques sus valores. F4 permite consultar sin sesión; los POST de F5 requieren operador.

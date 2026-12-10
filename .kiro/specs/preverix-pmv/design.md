@@ -865,3 +865,10 @@ Esta enmienda sustituye para el Día 5 el contrato preliminar del auditor y del 
 - Reporte en una página imprimible desde navegador, PDF de ejemplo identificado como ensayo en base aislada; no simula la aceptación personal del estudiante.
 - n8n: cinco nodos, disparador manual inactivo; auditor → IF → resumen Groq a través de gateway PHP → persistencia. Rama sin vacíos guarda la frase de cierre sin llamar al modelo. Solo familias, niveles, estados y conteos salen al proveedor; no nombres ni citas. Token bearer en .env local; flujo exportado sin valores secretos. El resumen es dato, máximo 1000 caracteres, y se escapa al mostrarlo.
 - Se recuperó n8n 2.50.8 en .tools e importó el flujo en una copia de los datos de la semana 12. La base original permanece sin migrar. No se activaron horarios, correos, mensajería ni túneles.
+
+
+## D6-1 a D6-3 — Calidad y endurecimiento
+
+No se agregan funciones de negocio. PlanService::validateUsing recibe un resolver de evidencia; validate(PDO) utiliza el resolver SQL real y el mismo motor validado por PHPUnit. AuditorService::summarize separa el cierre del acceso a datos. VR-6 amplía detección complementaria de encabezados de órdenes, sin considerar regex una protección universal. La expectativa de detección se mantuvo cuando el test inicial falló.
+
+Despliegue DEMO aislado en 8006: app no root, cuenta MCP SELECT, autenticación de operador en escrituras web, CSRF y bearer para API, diagnósticos desactivados y configuración fuera del docroot/Git. Lectura pública prevista por ngrok; no se exponen MySQL/MCP/n8n. Gobernanza y reflexión son propuestas asistidas pendientes de revisión, no autoría inicial sin IA. Acta distingue requisitos parciales; no se sustituyen evidencias faltantes por declaraciones de cumplimiento.

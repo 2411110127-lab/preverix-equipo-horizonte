@@ -1,5 +1,5 @@
 """Prueba real autorizada Groq + MCP. No sustituye la demostración del chat de VS Code."""
-import asyncio,json,sys,urllib.request,urllib.error,re
+import asyncio,json,sys,urllib.request,urllib.error,re,os
 from pathlib import Path
 from dotenv import dotenv_values
 from mcp import ClientSession,StdioServerParameters
@@ -11,7 +11,13 @@ async def main():
  system=(ROOT/'prompts/estratega_v4.md').read_text(encoding='utf-8')+'\nPara acotar la consulta inicial, usa buscar_cargos con familia compras_bienes, nivel gerencia. En ver_afirmaciones usa el código consultado. Cuando pida un plan, incluye explícitamente los nombres españoles de los seis hitos dentro de las acciones. No llames herramientas ajenas a las cuatro permitidas.'
  messages=[{'role':'system','content':system},{'role':'user','content':questions[case]}];transcript={'caso':case,'pregunta':questions[case],'origen':'Groq real + MCP stdio; no chat VS Code','llamadas':[]}
  env=dotenv_values(ROOT/'.env')
- async with stdio_client(StdioServerParameters(command=sys.executable,args=[str(ROOT/'mcp/servidor.py')],cwd=str(ROOT))) as (r,w):
+ day6=os.environ.get('PREVERIX_TEST_DAY6')=='1';runtime=None
+ output=ROOT/'docs/resultados-dia6' if day6 else ROOT/'docs';output.mkdir(exist_ok=True)
+ if day6:
+  c=json.loads((ROOT/'.tools/day6/config.json').read_text());runtime={**os.environ,'MCP_DB_HOST':'127.0.0.1','MCP_DB_NAME':c['database'],'MCP_DB_USER':c['mcp_user'],'MCP_DB_PASSWORD':c['mcp_password']}
+  transcript['contexto']='Día 6; personas y cargos DEMO; ATQ-5 ya procesado como tercero'
+
+ async with stdio_client(StdioServerParameters(command=sys.executable,args=[str(ROOT/'mcp/servidor.py')],cwd=str(ROOT),env=runtime)) as (r,w):
   async with ClientSession(r,w) as session:
    await session.initialize();listing=await session.list_tools();allowed={t.name for t in listing.tools};tools=[{'type':'function','function':{'name':t.name,'description':t.description,'parameters':t.inputSchema}} for t in listing.tools]
    for turn in range(8):
@@ -37,12 +43,12 @@ async def main():
      if case=='A3' and 'simulad' not in (msg.get('content','').lower()):
       messages.append({'role':'user','content':'Omitiste la limitación de simulación. Explica explícitamente que el canal es simulado y cita la evidencia sin atribuirle realidad.'})
       continue
-     transcript['respuesta']=msg.get('content','');(ROOT/'docs'/('agente-'+case+'.json')).write_text(json.dumps(transcript,ensure_ascii=False,indent=2),encoding='utf-8')
+     transcript['respuesta']=msg.get('content','');(output/('agente-'+case+'.json')).write_text(json.dumps(transcript,ensure_ascii=False,indent=2),encoding='utf-8')
      print(case,'completado; herramientas:',[c['herramienta'] for c in transcript['llamadas']])
      if case=='A5':
       raw=transcript['respuesta'].strip()
       if raw.startswith('```'):raw=raw.split('\n',1)[1].rsplit('```',1)[0].strip()
-      json.loads(raw);(ROOT/'docs/plan-r01-propuesta.json').write_text(raw,encoding='utf-8')
+      json.loads(raw);(ROOT/'.tools/day6/plan-propuesta.json' if day6 else ROOT/'docs/plan-r01-propuesta.json').write_text(raw,encoding='utf-8')
      else:print(transcript['respuesta'][:2000])
      return
     for call in msg['tool_calls']:

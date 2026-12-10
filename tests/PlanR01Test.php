@@ -1,0 +1,12 @@
+<?php
+use PHPUnit\Framework\TestCase;
+final class PlanR01Test extends TestCase {
+ private function plan():array{$steps=[];foreach(['Registro','Categoría','Interlocutor','Presentación','Evaluación','Solicitud de cotización'] as $i=>$h)$steps[]=['paso'=>$i+1,'accion'=>$h.': verificar requisitos documentados.','cargo_o_canal'=>'AF-1','pertinencia'=>'alta','confianza'=>'Confirmado por el cliente','afirmaciones_citadas'=>['AF-1'],'es_verificacion'=>true,'simulado'=>true];return ['plan_r01'=>$steps,'vacios_que_limitan_el_plan'=>['Celda de ensayo pendiente.'],'advertencia'=>'El plan no garantiza una solicitud de cotización.'];}
+ private function evidence(int $id):?array{return $id===1?['id_afirmacion'=>1,'tipo_sujeto'=>'organizacion','atributo'=>'canal','evidencia'=>'Confirmado por el cliente','codigo_estado'=>'confirmado_cliente','fuente_simulada'=>1,'tipo_fuente'=>'oficial_cliente','vigencia'=>'vigencia_pendiente','sujeto_simulado'=>false]:null;}
+ public function testPlanValidoDeSeisHitosSuperaLaValidacion():void{$p=$this->plan();$this->assertSame($p,PlanService::validateUsing(json_encode($p),fn($id)=>$this->evidence($id)));}
+ public function testPasoSinCitaSeRechaza():void{$p=$this->plan();$p['plan_r01'][0]['afirmaciones_citadas']=[];$this->expectException(InvalidArgumentException::class);PlanService::validateUsing(json_encode($p),fn($id)=>$this->evidence($id));}
+ public function testPertinenciaAltaNoEsUnEstadoDeConfianza():void{$p=$this->plan();$p['plan_r01'][0]['confianza']='alta';$this->expectException(InvalidArgumentException::class);PlanService::validateUsing(json_encode($p),fn($id)=>$this->evidence($id));}
+ public function testCitaInexistenteSeRechaza():void{$p=$this->plan();$p['plan_r01'][0]['afirmaciones_citadas']=['AF-999'];$this->expectException(InvalidArgumentException::class);PlanService::validateUsing(json_encode($p),fn($id)=>$this->evidence($id));}
+ public function testCanalPersonalWhatsAppSeRechaza():void{$p=$this->plan();$p['plan_r01'][0]['accion']='Registro: verificar contacto por WhatsApp personal';$this->expectException(InvalidArgumentException::class);PlanService::validateUsing(json_encode($p),fn($id)=>$this->evidence($id));}
+ public function testNoPermiteOcultarLaMarcaSimulada():void{$p=$this->plan();$p['plan_r01'][0]['simulado']=false;$this->expectException(InvalidArgumentException::class);PlanService::validateUsing(json_encode($p),fn($id)=>$this->evidence($id));}
+}

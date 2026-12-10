@@ -24,6 +24,13 @@ final class AuditorService {
    $row=['id_celda' =>(int)$cell['id_celda'],'familia'=>$cell['familia_funcional'],'nivel'=>$cell['nivel_jerarquico'],'estado'=>$state,'etiqueta'=>self::ESTADOS[$state],'motivo'=>$why,'cargos'=>count($cs),'afirmaciones'=>count($all),'afirmaciones_admisibles'=>count($eligible),'lista_cargos'=>$cs,'tarea_correctiva'=>in_array($state,['no_aplica','con_evidencia_cliente'])?null:$task];$detail[]=$row;
    if($state==='con_evidencia_cliente')$count++;if($row['tarea_correctiva'])$gaps[]=$row;
   }
+  return self::summarize($detail,$exp,$ensayo);
+ }
+ /** Cierre determinista testeable con nueve celdas fijas, sin base ni API. */
+ public static function summarize(array $detail,int $exp=1,bool $ensayo=false):array {
+  if(count($detail)!==9)throw new InvalidArgumentException('La matriz requiere nueve celdas.');
+  $gaps=array_values(array_filter($detail,fn($c)=>!in_array($c['estado'],['no_aplica','con_evidencia_cliente'],true)));
+  $count=count(array_filter($detail,fn($c)=>$c['estado']==='con_evidencia_cliente'));
   return ['id_expediente'=>$exp,'modo'=>$ensayo?'ENSAYO SIMULADO: no acredita cobertura real':'evidencia_real','resumen'=>['celdas_con_evidencia'=>$count,'celdas_vacias'=>count(array_filter($detail,fn($c)=>$c['estado']==='sin_evidencia')),'total_vacios'=>count($gaps),'cobertura_total'=>false,'recomendaciones_disponibles'=>true],'detalle'=>$detail,'vacios'=>$gaps,'limite_declarado'=>['nota'=>$gaps?'La ausencia de evidencia no implica inexistencia; la investigación no es exhaustiva.':self::CIERRE]];
  }
  public static function state(bool $applicable,array $a):string {

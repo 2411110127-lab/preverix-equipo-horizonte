@@ -1,0 +1,3 @@
+<?php
+require __DIR__.'/../app/src/bootstrap.php';require __DIR__.'/../app/src/services/PlanService.php';$c=json_decode(file_get_contents(__DIR__.'/../.tools/day6/config.json'),true);$cfg=app_config()['database'];$cfg['name']=$c['database'];$cfg['user']=$c['app_user'];$cfg['password']=$c['app_password'];$db=Database::connect($cfg);
+try{$p=PlanService::validate($db,file_get_contents(__DIR__.'/../.tools/day6/plan-propuesta.json'));echo 'Plan Día 6 válido: '.count($p['plan_r01']).' pasos; ninguna recomendación de canal personal.'.PHP_EOL;}catch(InvalidArgumentException $e){echo 'Propuesta rechazada: '.$e->getMessage().PHP_EOL;exit(1);}

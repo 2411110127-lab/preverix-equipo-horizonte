@@ -2,6 +2,10 @@
 final class PlanService {
  const WARNING='El plan no garantiza una solicitud de cotización.';
  public static function validate(PDO $db,string $raw,int $exp=1):array {
+  return self::validateUsing($raw,fn(int $id)=>self::resolveEvidence($db,$id,$exp));
+ }
+ /** Regla compartida por la aplicación y PHPUnit; el resolver aporta evidencia, nunca decisiones del modelo. */
+ public static function validateUsing(string $raw,callable $lookup):array {
   try{$p=json_decode($raw,true,32,JSON_THROW_ON_ERROR);}catch(Throwable $e){throw new InvalidArgumentException('JSON inválido.');}
   if(!is_array($p)||array_diff(array_keys($p),['plan_r01','vacios_que_limitan_el_plan','advertencia'])||!isset($p['plan_r01'],$p['vacios_que_limitan_el_plan'],$p['advertencia'])||!is_array($p['plan_r01'])||count($p['plan_r01'])<5||count($p['plan_r01'])>8||!is_array($p['vacios_que_limitan_el_plan'])||$p['advertencia']!==self::WARNING)throw new InvalidArgumentException('Contrato: 5–8 pasos, vacíos y advertencia literal.');
   if(array_keys($p['plan_r01'])!==range(0,count($p['plan_r01'])-1))throw new InvalidArgumentException('plan_r01 debe ser una lista consecutiva.');
@@ -13,13 +17,12 @@ final class PlanService {
    if(preg_match('/@|https?:|linkedin|whatsapp|facebook|instagram/iu',$s['accion'].' '.$s['cargo_o_canal']))throw new InvalidArgumentException('No se admiten contactos inventados, redes ni URLs libres. Usa códigos de evidencia.');
    $evidence=[];
    foreach($s['afirmaciones_citadas'] as $code){if(!is_string($code)||!preg_match('/^AF-(\d+)$/D',$code,$m))throw new InvalidArgumentException('Cita inválida: usa AF-ID devuelto por las herramientas.');
-    $q=$db->prepare('SELECT a.*,e.etiqueta evidencia,e.codigo codigo_estado,f.es_simulada fuente_simulada,f.tipo_fuente,v.codigo vigencia FROM afirmacion a JOIN fuente f ON f.id_fuente=a.id_fuente JOIN cat_estado_vigencia v ON v.id_estado_vigencia=a.id_estado_vigencia JOIN cat_estado_evidencia e ON e.id_estado_evidencia=a.id_estado_evidencia WHERE a.id_afirmacion=? AND a.id_expediente=? AND a.es_historico=0');$q->execute([$m[1],$exp]);$a=$q->fetch();if(!$a)throw new InvalidArgumentException('Cita inexistente, histórica o de otro expediente.');$evidence[]=$a;
+    $a=$lookup((int)$m[1]);if(!$a)throw new InvalidArgumentException('Cita inexistente, histórica o de otro expediente.');$evidence[]=$a;
    }
    $states=array_unique(array_column($evidence,'evidencia'));if(count($states)!==1||$s['confianza']!==$states[0])throw new InvalidArgumentException('La confianza debe coincidir exactamente con el estado de las citas; separa evidencias de distinto estado.');
    $sim=false;$verify=false;$target=false;$official=false;
    foreach($evidence as $a){$sim=$sim||(bool)$a['fuente_simulada'];$verify=$verify||in_array($a['codigo_estado'],['sugerido_preverix','pendiente_conflicto'])||$a['vigencia']!=='vigente_evidencia';
-    if(in_array($a['tipo_sujeto'],['persona','vinculo'],true)){$table=$a['tipo_sujeto'];$q=$db->prepare('SELECT es_simulada FROM '.$table.' WHERE id_'.$table.'=?');$q->execute([$a['id_sujeto']]);$sim=$sim||(bool)$q->fetchColumn();}
-    $cargo=null;if($a['tipo_sujeto']==='cargo'){$q=$db->prepare('SELECT codigo_demo,es_simulada FROM cargo WHERE id_cargo=?');$q->execute([$a['id_sujeto']]);$cargo=$q->fetch();$sim=$sim||(bool)($cargo['es_simulada']??false);}
+    $sim=$sim||(bool)($a['sujeto_simulado']??false);$cargo=isset($a['cargo_codigo'])?['codigo_demo'=>$a['cargo_codigo']]:null;
     $target=$target||$s['cargo_o_canal']==='AF-'.$a['id_afirmacion']||($cargo&&$s['cargo_o_canal']===$cargo['codigo_demo']);
     if($a['atributo']==='canal'&&$a['tipo_fuente']==='oficial_cliente'&&$a['codigo_estado']==='confirmado_cliente')$official=true;
    }
@@ -33,6 +36,14 @@ final class PlanService {
   }unset($s);
   foreach($milestones as $m)if(mb_strpos($actions,$m)===false)throw new InvalidArgumentException('Falta cubrir el hito: '.$m.'. Inclúyelo explícitamente.');
   return $p;
+ }
+ private static function resolveEvidence(PDO $db,int $id,int $exp):?array {
+  $q=$db->prepare('SELECT a.*,e.etiqueta evidencia,e.codigo codigo_estado,f.es_simulada fuente_simulada,f.tipo_fuente,v.codigo vigencia FROM afirmacion a JOIN fuente f ON f.id_fuente=a.id_fuente JOIN cat_estado_vigencia v ON v.id_estado_vigencia=a.id_estado_vigencia JOIN cat_estado_evidencia e ON e.id_estado_evidencia=a.id_estado_evidencia WHERE a.id_afirmacion=? AND a.id_expediente=? AND a.es_historico=0');$q->execute([$id,$exp]);$a=$q->fetch();if(!$a)return null;
+  $a['sujeto_simulado']=false;
+  if(in_array($a['tipo_sujeto'],['cargo','persona','vinculo'],true)){
+   $t=$a['tipo_sujeto'];$q=$db->prepare('SELECT es_simulada'.($t==='cargo'?',codigo_demo':'').' FROM '.$t.' WHERE id_'.$t.'=?');$q->execute([$a['id_sujeto']]);$r=$q->fetch();$a['sujeto_simulado']=(bool)($r['es_simulada']??false);if($t==='cargo')$a['cargo_codigo']=$r['codigo_demo']??null;
+  }
+  return $a;
  }
  public static function accept(PDO $db,array $p,string $user,int $exp=1):int {
   if(trim($user)===''||mb_strlen($user)>150)throw new InvalidArgumentException('Identifica quién acepta el plan.');

@@ -376,3 +376,14 @@ La identidad del sujeto debe validarse por tipo e ID contra entidad existente en
 - [x] D5-08b Propuesta de redacción aprobada por el estudiante e incorporada en estratega_v4; se conserva la autoría asistida.
 - [ ] D5-08c Demostración desde chat VS Code.
 - [ ] D5-09 Video continuo <=4 minutos y publicación con enlace de repositorio.
+
+
+## Día 6 — calidad y cierre
+- [x] D6-01 Suite PHPUnit con 22 pruebas y 29 aserciones, sin base/API.
+- [x] D6-02 Cinco ataques con extractor real y plan posterior a ATQ-5 sin canal personal.
+- [x] D6-03 S1–S6 y restricciones de invariantes en base aislada, cuenta app no root y MCP SELECT.
+- [x] D6-04 Gobernanza y reflexión como propuestas asistidas identificadas; acta con parciales reales.
+- [x] D6-05 Entorno local DEMO protegido y recorrido F5 con reporte de una página.
+- [ ] D6-06 Cuenta ngrok del usuario, URL pública y verificación F4.
+- [ ] D6-07 Actualizar acta/despliegue con evidencia pública y crear release v1.0.
+- [ ] D6-08 Revisión personal de textos, video continuo máximo cinco minutos y publicación.
